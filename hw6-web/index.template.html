@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="1122926 HW6：玩家先手、電腦後手不敗的井字棋，玩家每回合限時三秒。">
+  <title>1122926 HW6</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3f1e8'/%3E%3Cpath d='m19 19 26 26m0-26L19 45' stroke='%2332695c' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>%%STYLE%%</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header"><div><p class="eyebrow">1122926 HW6</p><h1>井字棋</h1></div><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7 3v6c0 4-7 9-7 9s-7-5-7-9V6z"/><path d="m8 12 3 3 5-6"/></svg>電腦後手・不敗</span></header>
+    <section class="game-layout" aria-label="井字棋遊戲">
+      <div class="board" id="board" role="group" aria-label="三乘三棋盤"></div>
+      <aside class="sidebar">
+        <div class="players"><div class="player"><span class="symbol x-symbol" aria-hidden="true">×</span><span>你<span class="role">先手 X</span></span></div><div class="player"><span class="symbol o-symbol" aria-hidden="true">○</span><span>電腦<span class="role">後手 O</span></span></div></div>
+        <div class="turn"><p id="status" role="status" aria-live="polite">準備好後開始</p><p id="detail">先連成一線者獲勝</p></div>
+        <div class="clock" aria-label="玩家剩餘時間"><span class="clock-label">剩餘時間</span><div class="clock-value"><span id="seconds">3.0</span><span class="unit">秒</span></div><div class="track" role="progressbar" aria-label="三秒倒數" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3"><div id="time-bar"></div></div></div>
+        <button class="restart" id="restart" type="button">開始遊戲<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+        <p class="hint">每回合 3 秒，超時換手</p>
+      </aside>
+    </section>
+    <footer>標準井字棋 · 棋子不消失 · 最佳對弈會平手</footer>
+  </main>
+  <script type="module">%%SCRIPT%%</script>
+</body>
+</html>

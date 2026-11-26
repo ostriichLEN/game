@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="1122926 HW6：玩家先手、電腦後手不敗的井字棋，玩家每回合限時三秒。">
+  <title>1122926 HW6</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3f1e8'/%3E%3Cpath d='m19 19 26 26m0-26L19 45' stroke='%2332695c' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>:root{color-scheme:light;--paper:#f3f1e8;--ink:#263f38;--green:#32695c;--orange:#bd7551;--muted:#78847b;--line:#d7ddd1;--red:#b25040;font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--paper);color:var(--ink);display:grid;place-items:center;padding:40px 24px}button{font:inherit;-webkit-tap-highlight-color:transparent}.shell{width:min(920px,100%)}.header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 26px;border-bottom:1px solid #d8d9cc}.eyebrow{font-size:12px;letter-spacing:.13em;margin:0 0 7px;color:var(--muted);font-weight:600}h1{font-size:38px;line-height:1.25;letter-spacing:.08em;margin:0;font-weight:650}.badge{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #c6d2c0;border-radius:99px;font-size:12px;color:var(--green);background:#e9eee2;white-space:nowrap}.badge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 242px;align-items:center;gap:55px;padding:36px 0 26px}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;background:#d7dfd1;padding:12px;border-radius:25px;box-shadow:0 16px 32px #314a3910}.cell{aspect-ratio:1;border:0;border-radius:14px;background:#fffdf5;position:relative;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:background .15s,box-shadow .15s;min-width:0;overflow:hidden}.cell:disabled{cursor:default;opacity:1}.cell:enabled:hover{background:#eaf0e3}.cell:focus-visible,.restart:focus-visible{outline:3px solid #b68b40;outline-offset:3px;z-index:1}.cell svg{width:55%;height:55%;fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.cell[data-side="x"] svg{stroke:var(--green)}.cell[data-side="o"] svg{stroke:var(--orange)}.cell.last svg{animation:place .2s ease-out}.cell.winning{background:#e5ecda}.cell.empty:enabled:hover:after{content:"×";font:100px/1 "Segoe UI",sans-serif;color:#32695c25;position:absolute}.sidebar{align-self:stretch;display:flex;flex-direction:column;padding:12px 0 8px}.players{display:flex;justify-content:space-between;gap:16px;padding-bottom:25px;border-bottom:1px solid var(--line)}.player{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600}.role{display:block;font-size:11px;letter-spacing:.04em;font-weight:400;margin-top:3px;color:var(--muted)}.symbol{font-size:42px;line-height:1;font-weight:400}.x-symbol{color:var(--green)}.o-symbol{color:var(--orange)}.turn{margin:28px 0 30px;min-height:64px}#status{font-size:21px;font-weight:650;letter-spacing:.02em;margin:0 0 8px}#detail{font-size:12px;color:var(--muted);line-height:1.7;margin:0;min-height:20px}.clock-label{font-size:12px;letter-spacing:.05em;color:var(--muted)}.clock-value{display:flex;align-items:baseline;gap:8px;margin-top:7px;color:var(--green)}#seconds{font-size:48px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.04em}.unit{font-size:15px}.track{height:5px;border-radius:5px;overflow:hidden;background:#d9dfd3;margin-top:15px}#time-bar{height:100%;width:100%;background:var(--green);transform-origin:left}.urgent .clock-value{color:var(--red)}.urgent #time-bar{background:var(--red)}.clock.inactive{opacity:.48}.restart{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:9px;background:var(--green);color:#fffdf4;padding:16px 18px;width:100%;cursor:pointer;font-size:14px;font-weight:600;margin-top:auto;min-height:53px;transition:background .15s,transform .15s}.restart:hover{background:#27574c}.restart:active{transform:translateY(1px)}.restart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.hint{font-size:11px;color:var(--muted);text-align:center;margin:13px 0 0}footer{border-top:1px solid var(--line);padding-top:18px;text-align:left;color:var(--muted);font-size:11px;letter-spacing:.03em}@keyframes place{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@media(max-width:700px){body{padding:24px 18px;display:block}.shell{max-width:500px;margin:auto}.header{padding-bottom:20px}h1{font-size:30px}.badge{font-size:10px;padding:7px 9px;gap:4px}.game-layout{grid-template-columns:1fr;gap:26px;padding:24px 0}.board{gap:7px;padding:10px;border-radius:20px}.cell{border-radius:11px}.sidebar{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:20px;padding:0}.players{padding-bottom:0;border:0;grid-column:1/-1;justify-content:flex-start;gap:40px}.turn{margin:0;min-height:68px}.clock{grid-column:2;grid-row:2/4}.clock-value{margin-top:3px}#seconds{font-size:40px}.restart{margin:0;grid-column:1;grid-row:3;padding:13px 14px}.hint{grid-column:1/-1;margin:0}footer{text-align:center;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header"><div><p class="eyebrow">1122926 HW6</p><h1>井字棋</h1></div><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 7 3v6c0 4-7 9-7 9s-7-5-7-9V6z"/><path d="m8 12 3 3 5-6"/></svg>電腦後手・不敗</span></header>
+    <section class="game-layout" aria-label="井字棋遊戲">
+      <div class="board" id="board" role="group" aria-label="三乘三棋盤"></div>
+      <aside class="sidebar">
+        <div class="players"><div class="player"><span class="symbol x-symbol" aria-hidden="true">×</span><span>你<span class="role">先手 X</span></span></div><div class="player"><span class="symbol o-symbol" aria-hidden="true">○</span><span>電腦<span class="role">後手 O</span></span></div></div>
+        <div class="turn"><p id="status" role="status" aria-live="polite">準備好後開始</p><p id="detail">先連成一線者獲勝</p></div>
+        <div class="clock" aria-label="玩家剩餘時間"><span class="clock-label">剩餘時間</span><div class="clock-value"><span id="seconds">3.0</span><span class="unit">秒</span></div><div class="track" role="progressbar" aria-label="三秒倒數" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3"><div id="time-bar"></div></div></div>
+        <button class="restart" id="restart" type="button">開始遊戲<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+        <p class="hint">每回合 3 秒，超時換手</p>
+      </aside>
+    </section>
+    <footer>標準井字棋 · 棋子不消失 · 最佳對弈會平手</footer>
+  </main>
+  <script type="module">const X = 1, O = -1;
+const WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const MOVE_ORDER = [4,0,2,6,8,1,3,5,7];
+const values = new Map();
+function result(board) {
+  for (const line of WIN_LINES) {
+    if (board[line[0]] && line.every(cell => board[cell] === board[line[0]])) return { winner: board[line[0]], line, over: true };
+  }
+  return { winner: 0, line: [], over: board.every(Boolean) };
+}
+function legalMoves(board) { return MOVE_ORDER.filter(cell => board[cell] === 0); }
+function place(board, cell, side) {
+  if (!Number.isInteger(cell) || cell < 0 || cell > 8 || board[cell] !== 0 || result(board).over) return null;
+  const next = [...board]; next[cell] = side; return next;
+}
+function positionKey(board, turn) { return board.reduce((key, cell) => key * 3 + cell + 1, turn === O ? 1 : 0); }
+// Exact minimax to terminal states, including the human's timeout/pass action.
+// Scores are from O's perspective. O never passes and always places a legal mark.
+function evaluate(board, turn) {
+  const end = result(board), empty = board.filter(cell => cell === 0).length;
+  if (end.over) return end.winner === O ? 10 + empty : end.winner === X ? -10 - empty : 0;
+  const key = positionKey(board, turn);
+  if (values.has(key)) return values.get(key);
+  const scores = legalMoves(board).map(cell => evaluate(place(board, cell, turn), -turn));
+  if (turn === X) scores.push(evaluate(board, O));
+  const score = turn === O ? Math.max(...scores) : Math.min(...scores);
+  values.set(key, score); return score;
+}
+function chooseMove(board) {
+  if (result(board).over) return null;
+  let best = null, score = -Infinity;
+  for (const cell of legalMoves(board)) {
+    const candidate = evaluate(place(board, cell, O), X);
+    if (candidate > score) { score = candidate; best = cell; }
+  }
+  return best;
+}
+
+
+class GameController {
+  constructor({ now = () => performance.now(), schedule = (fn, delay) => setTimeout(fn, delay), cancel = handle => clearTimeout(handle), onChange = () => {} } = {}) {
+    this.now = now; this.schedule = schedule; this.cancel = cancel; this.onChange = onChange;
+    this.version = 0; this.pending = null;
+    this.state = { board: Array(9).fill(0), phase: 'idle', deadline: 0, winner: 0, line: [], lastMove: -1, timedOut: false };
+  }
+  clearPending() { if (this.pending !== null) this.cancel(this.pending); this.pending = null; }
+  emit() { this.onChange(this.state); }
+  start() {
+    this.clearPending(); this.version++;
+    this.state = { board: Array(9).fill(0), phase: 'human', deadline: 0, winner: 0, line: [], lastMove: -1, timedOut: false };
+    this.beginHuman();
+  }
+  beginHuman() {
+    this.clearPending(); this.state.phase = 'human'; this.state.deadline = this.now() + 3000;
+    const version = this.version;
+    this.pending = this.schedule(() => { if (version === this.version) this.checkDeadline(); }, 3000);
+    this.emit();
+  }
+  checkDeadline() {
+    if (this.state.phase !== 'human' || this.now() < this.state.deadline) return false;
+    this.state.timedOut = true; this.beginComputer(); return true;
+  }
+  humanMove(cell) {
+    if (this.state.phase !== 'human' || this.checkDeadline()) return false;
+    const next = place(this.state.board, cell, X); if (!next) return false;
+    this.state.board = next; this.state.lastMove = cell; this.state.timedOut = false;
+    if (!this.finishIfOver()) this.beginComputer(); return true;
+  }
+  finishIfOver() {
+    const end = result(this.state.board); if (!end.over) return false;
+    this.clearPending(); this.state.phase = end.winner ? 'won' : 'draw';
+    this.state.winner = end.winner; this.state.line = [...end.line]; this.state.deadline = 0; this.emit(); return true;
+  }
+  beginComputer() {
+    this.clearPending(); this.state.phase = 'computer'; this.state.deadline = 0; this.emit();
+    const version = this.version;
+    this.pending = this.schedule(() => {
+      if (version !== this.version || this.state.phase !== 'computer') return;
+      const move = chooseMove(this.state.board);
+      if (move === null) { this.finishIfOver(); return; }
+      this.state.board = place(this.state.board, move, O); this.state.lastMove = move;
+      if (!this.finishIfOver()) { this.state.timedOut = false; this.beginHuman(); }
+    }, 280);
+  }
+  destroy() { this.version++; this.clearPending(); }
+}
+
+
+const boardElement = document.querySelector('#board');
+const cellButtons = Array.from({ length: 9 }, (_, index) => {
+  const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'cell empty';
+  cell.dataset.cell = index; cell.setAttribute('aria-label', `第 ${Math.floor(index / 3) + 1} 列，第 ${index % 3 + 1} 欄，空格`);
+  boardElement.append(cell); return cell;
+});
+const statusElement = document.querySelector('#status'), detailElement = document.querySelector('#detail');
+const secondsElement = document.querySelector('#seconds'), barElement = document.querySelector('#time-bar');
+const clockElement = document.querySelector('.clock'), trackElement = document.querySelector('.track');
+const restartElement = document.querySelector('#restart');
+let frame = null;
+const xSvg = '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="m17 17 46 46m0-46L17 63"/></svg>';
+const oSvg = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="27"/></svg>';
+const controller = new GameController({ onChange: render });
+
+function render(state) {
+  if (frame !== null) cancelAnimationFrame(frame); frame = null;
+  cellButtons.forEach((cell, index) => {
+    const side = state.board[index];
+    const svg = side === X ? xSvg : side === O ? oSvg : '';
+    if (cell.innerHTML !== svg) cell.innerHTML = svg;
+    cell.dataset.side = side === X ? 'x' : side === O ? 'o' : '';
+    cell.classList.toggle('empty', side === 0);
+    cell.classList.toggle('last', index === state.lastMove);
+    cell.classList.toggle('winning', state.line.includes(index));
+    cell.disabled = state.phase !== 'human' || side !== 0;
+    cell.setAttribute('aria-label', `第 ${Math.floor(index / 3) + 1} 列，第 ${index % 3 + 1} 欄，${side === X ? 'X' : side === O ? 'O' : '空格'}`);
+  });
+  const messages = {
+    idle: ['準備好後開始', '先連成一線者獲勝'],
+    human: ['輪到你', '選擇一個空格，放下 X'],
+    computer: ['電腦思考中…', state.timedOut ? '你已超時，換電腦落子' : '電腦正在選擇落點'],
+    won: [state.winner === O ? '電腦獲勝' : '你獲勝', '再來挑戰一局'],
+    draw: ['平手', '防守得很好，再來一局吧']
+  };
+  [statusElement.textContent, detailElement.textContent] = messages[state.phase];
+  restartElement.firstChild.textContent = state.phase === 'idle' ? '開始遊戲' : '重新開始';
+  clockElement.classList.toggle('inactive', state.phase !== 'human'); clockElement.classList.remove('urgent');
+  if (state.phase === 'human') paintClock();
+  else {
+    secondsElement.textContent = state.phase === 'idle' ? '3.0' : '—';
+    barElement.style.transform = `scaleX(${state.phase === 'idle' ? 1 : 0})`;
+    trackElement.setAttribute('aria-valuenow', state.phase === 'idle' ? 3 : 0);
+  }
+}
+function paintClock() {
+  if (controller.state.phase !== 'human') return;
+  if (controller.checkDeadline()) return;
+  const left = Math.max(0, (controller.state.deadline - performance.now()) / 1000);
+  secondsElement.textContent = left.toFixed(1); barElement.style.transform = `scaleX(${left / 3})`;
+  trackElement.setAttribute('aria-valuenow', left.toFixed(1)); clockElement.classList.toggle('urgent', left <= 1);
+  frame = requestAnimationFrame(paintClock);
+}
+boardElement.addEventListener('click', event => {
+  const cell = event.target.closest('button[data-cell]'); if (cell) controller.humanMove(Number(cell.dataset.cell));
+});
+boardElement.addEventListener('keydown', event => {
+  const current = cellButtons.indexOf(document.activeElement); if (current < 0) return;
+  const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[event.key];
+  if (delta === undefined) return; event.preventDefault();
+  for (let n = 1; n < 10; n++) {
+    const index = (current + delta * n % 9 + 9) % 9;
+    if (!cellButtons[index].disabled) { cellButtons[index].focus(); break; }
+  }
+});
+restartElement.addEventListener('click', () => controller.start());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) controller.checkDeadline(); });
+window.addEventListener('pagehide', () => { controller.destroy(); if (frame !== null) cancelAnimationFrame(frame); });
+window.addEventListener('pageshow', event => { if (event.persisted) controller.start(); });
+render(controller.state);
+</script>
+</body>
+</html>
