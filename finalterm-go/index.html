@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3efe6"><meta name="description" content="1122926 FinalTerm 九路圍棋，支援提子、劫爭、死子確認、數子計分、電腦對手、背景音樂與落子音效。">
+  <title>1122926+FinalTerm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9b578'/%3E%3Ccircle cx='25' cy='27' r='15' fill='%23252927'/%3E%3Ccircle cx='42' cy='41' r='15' fill='%23faf8ef' stroke='%23887c69'/%3E%3C/svg%3E">
+  <style>:root{color-scheme:light;--paper:#f3efe6;--ink:#303b35;--green:#3d6454;--muted:#6d776e;--line:#d9d7ca;--red:#ac5246;font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);min-height:100svh;display:grid;place-items:center;padding:36px 24px}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b78132;outline-offset:4px}button[hidden]{display:none}.shell{width:min(1050px,100%)}.header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:25px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--muted);margin:0 0 8px;font-weight:600}h1{font-size:34px;line-height:1.2;letter-spacing:.09em;font-weight:650;margin:0;display:flex;align-items:center;gap:16px}.board-size{font-size:11px;letter-spacing:.12em;font-weight:500;padding:7px 9px;border:1px solid #c8cebd;border-radius:5px;color:var(--green)}.header-actions{display:flex;align-items:center;gap:10px}.icon-button{width:38px;height:38px;padding:9px;border:1px solid transparent;background:transparent;border-radius:7px;color:var(--green);position:relative}.icon-button:hover{background:#e4e7db}.icon-button[aria-pressed=false]{color:#8d8f84}.icon-button[aria-pressed=false]:after{content:"";width:23px;height:1.5px;background:currentColor;position:absolute;top:18px;left:7px;transform:rotate(-45deg);box-shadow:0 -1px var(--paper)}svg{display:block}.icon-button svg,.new-button svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.new-button{display:flex;align-items:center;gap:7px;background:transparent;border:1px solid #bac5b5;color:var(--green);border-radius:7px;padding:10px 13px;font-size:12px;margin-left:8px}.new-button svg{width:16px;height:16px}.new-button:hover{background:#e5e9de}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:50px;align-items:start;padding:32px 0 25px}.board-column{min-width:0}.goban{position:relative;aspect-ratio:1;border-radius:13px;overflow:hidden;background:#d8b274;box-shadow:0 18px 35px #423c2522,0 2px 4px #423c2530}.goban>svg{width:100%;height:100%;position:absolute;inset:0}.point{position:absolute;width:9.4%;height:9.4%;padding:0;background:none;border:0;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;opacity:1!important;z-index:2}.point:focus-visible{outline:2px solid #315d52;outline-offset:0}.stone{display:block;width:89%;height:89%;border-radius:50%;position:relative;box-shadow:1px 3px 4px #221a1455,inset 0 0 0 1px #28221922;pointer-events:none}.stone.black{background:radial-gradient(circle at 33% 26%,#646965 0,#303633 31%,#171d1a 75%)}.stone.white{background:radial-gradient(circle at 32% 25%,#fffffa 0,#f4f2e9 47%,#cecec3 100%)}.stone.arriving{animation:stone-in .25s cubic-bezier(.18,.8,.3,1.15)}.stone.leaving{animation:stone-out .4s ease-in forwards}.stone.last:after{content:"";position:absolute;inset:39%;border:1.5px solid #d7ddcc;border-radius:50%}.stone.white.last:after{border-color:#666b5e}.stone.dead{opacity:.35;box-shadow:none}.stone.dead:before,.stone.dead:after{content:"";position:absolute;width:55%;height:2px;left:23%;top:49%;background:#b04437;transform:rotate(45deg);border:0;border-radius:0}.stone.dead:after{transform:rotate(-45deg)}.point.empty:enabled:hover:after{content:"";position:absolute;inset:8%;border-radius:50%;opacity:.3;background:#1e2820;pointer-events:none}.goban[data-turn=white] .point.empty:enabled:hover:after{background:#fffcf0;opacity:.65}.territory{width:23%;height:23%;background:#273429aa;pointer-events:none;border-radius:2px}.territory.white{background:#fcfbebbb;border:1px solid #8b805755}.board-caption{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);padding:17px 3px 0;min-height:34px}.turn-indicator{width:9px;height:9px;border-radius:50%;background:#252c27}.turn-indicator.white{background:#faf9ef;border:1px solid #999d90}.move-number{margin-left:auto;font-variant-numeric:tabular-nums}.sidebar{padding-top:3px}.mode-label{font-size:11px;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:8px}select{width:100%;padding:11px 12px;border:1px solid #c9cebf;border-radius:7px;background:#faf8f0;color:var(--ink);font-size:13px;cursor:pointer}.scorecards{display:grid;grid-template-columns:1fr 1fr;margin:25px 0 0;gap:10px}.scorecard{border:1px solid #d9dacd;border-radius:9px;padding:15px 13px;background:#eceee3}.white-card{background:#faf8ef}.score-name{display:flex;align-items:center;gap:8px;font-size:12px}.mini-stone{display:inline-block;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 2px #202a2355}.mini-stone.black{background:linear-gradient(130deg,#60655d,#202620)}.mini-stone.white{background:linear-gradient(130deg,#fffffa,#d7d9cc);border:1px solid #dadbd2}.scorecard strong{display:block;font-size:33px;line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums;margin-top:15px}.score-unit{display:block;font-size:10px;color:var(--muted);margin-top:4px}.prisoners{display:block;font-size:11px;color:var(--muted);border-top:1px solid #d7dace;padding-top:11px;margin-top:15px}.status-box{min-height:112px;margin:24px 0 10px}#status{font-size:20px;font-weight:650;margin:0 0 10px;color:var(--green)}#message{font-size:12px;line-height:1.85;margin:0;color:var(--muted)}.status-box.error #status{color:var(--red)}.actions{display:grid;gap:10px}.primary,.secondary,.resign{padding:13px 16px;border-radius:7px;font-size:13px}.primary{background:var(--green);color:#fffdf2;border:1px solid var(--green);display:flex;justify-content:space-between;align-items:center;min-height:48px}.primary:hover:enabled{background:#315243}.primary span{font-size:19px;line-height:1}.secondary{border:1px solid #aebda8;color:var(--green);background:#e5eadf}.resign{padding:8px;border:0;background:none;color:#7f786a;font-size:11px}.resign:hover:enabled{color:var(--red)}.rules{margin-top:16px;border-top:1px solid var(--line);padding-top:15px;font-size:11px;line-height:1.8;color:var(--muted)}summary{cursor:pointer;color:var(--ink);padding:3px 0}details p{margin:11px 0 0}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:.03em;padding-top:18px;color:var(--muted)}@keyframes stone-in{0%{opacity:.3;transform:translateY(-14px) scale(.8)}70%{transform:translateY(1px) scale(1.03)}100%{opacity:1;transform:none}}@keyframes stone-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.45)}}
+@media(max-width:820px){body{display:block;padding:24px 18px}.shell{max-width:610px;margin:auto}.header{padding-bottom:20px}h1{font-size:27px;gap:9px}.board-size{font-size:9px;padding:5px}.header-actions{gap:3px}.new-button{padding:9px;font-size:11px;margin-left:4px}.new-button svg{display:none}.icon-button{width:33px;height:33px;padding:7px}.layout{grid-template-columns:1fr;gap:25px;padding:25px 0}.sidebar{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:15px}.mode-label{grid-column:1/-1;margin:0}select{grid-column:1/-1}.scorecards{grid-column:1/-1;margin:0}.scorecard{padding:12px 15px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}.scorecard strong{margin:0;font-size:29px;grid-column:2;grid-row:1/3}.score-unit{grid-column:1}.prisoners{grid-column:1/-1;margin-top:8px;padding-top:8px}.status-box{margin:4px 0 0;min-height:92px}.actions{align-self:start;gap:8px}.primary,.secondary{padding:11px 12px;min-height:43px}.resign{padding:4px}.rules{grid-column:1/-1;margin:0}.board-caption{padding-top:13px}footer{font-size:9px;line-height:1.8;display:block}footer span{display:block}}
+@media(max-width:370px){h1{font-size:24px}.board-size{display:none}.header-actions{gap:0}.new-button{padding:8px 6px}.sidebar{column-gap:12px}.score-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header"><div><p class="eyebrow">1122926 · FinalTerm</p><h1>九路圍棋<span class="board-size">9 × 9</span></h1></div><div class="header-actions">
+    <button type="button" class="icon-button" id="music" aria-label="背景音樂" aria-pressed="true" title="背景音樂"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></button>
+    <button type="button" class="icon-button" id="effects" aria-label="遊戲音效" aria-pressed="true" title="遊戲音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4-5 4H3v8h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button>
+    <button type="button" class="new-button" id="new-game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>新對局</button>
+  </div></header>
+  <section class="layout" aria-label="圍棋對局">
+    <div class="board-column"><div id="goban" class="goban" role="group" aria-label="九乘九圍棋棋盤"><svg id="board-art" viewBox="0 0 600 600" aria-hidden="true"></svg><div id="points"></div></div>
+      <div class="board-caption"><span class="turn-indicator" id="turn-indicator"></span><span id="board-caption">黑棋先手</span><span class="move-number" id="move-number">第 0 手</span></div>
+    </div>
+    <aside class="sidebar">
+      <label class="mode-label" for="mode">對弈模式</label><select id="mode"><option value="ai">人機對弈 · 你執黑</option><option value="local">雙人對弈 · 輪流落子</option></select>
+      <div class="scorecards"><div class="scorecard black-card"><div class="score-name"><span class="mini-stone black"></span>黑棋</div><strong id="black-value">0</strong><span class="score-unit" id="black-unit">盤上棋子</span><span class="prisoners" id="black-captures">提子 0</span></div><div class="scorecard white-card"><div class="score-name"><span class="mini-stone white"></span>白棋</div><strong id="white-value">0</strong><span class="score-unit" id="white-unit">盤上棋子</span><span class="prisoners" id="white-captures">提子 0</span></div></div>
+      <div class="status-box"><p id="status" role="status" aria-live="polite">準備開局</p><p id="message">落在交叉點，圍住對方棋子即可提子。</p></div>
+      <div class="actions"><button type="button" class="primary" id="primary">開始對局<span aria-hidden="true">→</span></button><button type="button" class="secondary" id="resume" hidden>恢復對局</button><button type="button" class="resign" id="resign" disabled>認輸</button></div>
+      <details class="rules"><summary>對局規則</summary><div><p>黑先白後，輪流在交叉點落子。相連棋子共用「氣」，無氣時被提走。</p><p>禁止自殺與全局同形：落子不能重現任一先前盤面。</p><p>雙方連續停一手後，點選整串死子，再確認計分；有爭議可恢復對局。</p><p>數子法：盤上活子＋己方圍地，白棋另加 7.5 目。提子數不重複加分。</p><p>背景音樂在開始對局後播放，可在右上角切換音樂及音效。</p></div></details>
+    </aside>
+  </section>
+  <footer><span>中國數子法 · 白貼 7.5 目</span><span>連續停一手 → 標記死子 → 確認計分</span></footer>
+</main>
+<script id="go-worker" type="text/plain">const SIZE = 9, BLACK = 1, WHITE = -1, KOMI = 7.5;
+const coordinates = index => 'ABCDEFGHJ'[index % SIZE] + (SIZE - Math.floor(index / SIZE));
+function neighbors(index) {
+  const row = Math.floor(index / SIZE), col = index % SIZE, list = [];
+  if (row > 0) list.push(index - SIZE); if (row < SIZE - 1) list.push(index + SIZE);
+  if (col > 0) list.push(index - 1); if (col < SIZE - 1) list.push(index + 1);
+  return list;
+}
+const boardKey = board => board.map(value => value + 1).join('');
+function groupAt(board, start) {
+  const color = board[start], stones = new Set(), liberties = new Set();
+  if (!color) return { color: 0, stones, liberties };
+  const stack = [start]; stones.add(start);
+  while (stack.length) {
+    for (const next of neighbors(stack.pop())) {
+      if (board[next] === 0) liberties.add(next);
+      else if (board[next] === color && !stones.has(next)) { stones.add(next); stack.push(next); }
+    }
+  }
+  return { color, stones, liberties };
+}
+function analyzeMove(board, index, color, history = null) {
+  if (!Number.isInteger(index) || index < 0 || index >= SIZE * SIZE) return { ok: false, reason: '請落在棋盤交叉點' };
+  if (board[index] !== 0) return { ok: false, reason: '此處已有棋子' };
+  const next = [...board], captured = [], seen = new Set(); next[index] = color;
+  for (const adjacent of neighbors(index)) {
+    if (next[adjacent] !== -color || seen.has(adjacent)) continue;
+    const enemy = groupAt(next, adjacent); enemy.stones.forEach(p => seen.add(p));
+    if (enemy.liberties.size === 0) enemy.stones.forEach(p => { captured.push(p); next[p] = 0; });
+  }
+  const own = groupAt(next, index);
+  if (own.liberties.size === 0) return { ok: false, reason: '禁入點：落子後沒有氣' };
+  const key = boardKey(next);
+  if (history?.has(key)) return { ok: false, reason: '劫爭：不能重現先前盤面' };
+  return { ok: true, board: next, captured, group: own, key };
+}
+function areaScore(board, dead = new Set(), komi = KOMI) {
+  const clean = [...board]; dead.forEach(index => clean[index] = 0);
+  const ownership = Array(81).fill(0), seen = new Set();
+  let blackStones = 0, whiteStones = 0, blackTerritory = 0, whiteTerritory = 0, neutral = 0;
+  for (let index = 0; index < 81; index++) {
+    if (clean[index] === BLACK) { blackStones++; ownership[index] = BLACK; continue; }
+    if (clean[index] === WHITE) { whiteStones++; ownership[index] = WHITE; continue; }
+    if (seen.has(index)) continue;
+    const region = [index], stack = [index], borders = new Set(); seen.add(index);
+    while (stack.length) for (const p of neighbors(stack.pop())) {
+      if (clean[p]) borders.add(clean[p]);
+      else if (!seen.has(p)) { seen.add(p); region.push(p); stack.push(p); }
+    }
+    const owner = borders.size === 1 ? [...borders][0] : 0;
+    region.forEach(p => ownership[p] = owner);
+    if (owner === BLACK) blackTerritory += region.length;
+    else if (owner === WHITE) whiteTerritory += region.length;
+    else neutral += region.length;
+  }
+  const black = blackStones + blackTerritory, white = whiteStones + whiteTerritory + komi;
+  return { black, white, blackStones, whiteStones, blackTerritory, whiteTerritory, neutral, komi,
+    ownership, board: clean, winner: black === white ? 0 : black > white ? BLACK : WHITE, margin: Math.abs(black - white) };
+}
+class GoGame {
+  constructor() {
+    this.board = Array(81).fill(0); this.turn = BLACK; this.phase = 'idle';
+    this.history = new Set([boardKey(this.board)]); this.captures = { black: 0, white: 0 };
+    this.passes = 0; this.moveNumber = 0; this.lastMove = -1; this.lastCaptured = [];
+    this.dead = new Set(); this.result = null; this.resigned = 0;
+  }
+  start() { if (this.phase === 'idle') this.phase = 'playing'; }
+  play(index) {
+    if (this.phase !== 'playing') return { ok: false, reason: '目前不能落子' };
+    const move = analyzeMove(this.board, index, this.turn, this.history); if (!move.ok) return move;
+    this.board = move.board; this.history.add(move.key);
+    this.captures[this.turn === BLACK ? 'black' : 'white'] += move.captured.length;
+    this.lastCaptured = move.captured; this.lastMove = index; this.moveNumber++; this.passes = 0; this.turn = -this.turn;
+    return move;
+  }
+  pass() {
+    if (this.phase !== 'playing') return false;
+    this.passes++; this.moveNumber++; this.lastMove = -1; this.lastCaptured = []; this.turn = -this.turn;
+    if (this.passes === 2) this.phase = 'scoring';
+    return true;
+  }
+  markDead(index) {
+    if (this.phase !== 'scoring' || !this.board[index]) return false;
+    const group = groupAt(this.board, index), remove = this.dead.has(index);
+    group.stones.forEach(p => remove ? this.dead.delete(p) : this.dead.add(p)); return true;
+  }
+  previewScore() { return areaScore(this.board, this.dead); }
+  confirmScore() {
+    if (this.phase !== 'scoring') return false;
+    this.result = this.previewScore(); this.phase = 'finished'; return true;
+  }
+  resume() {
+    if (this.phase !== 'scoring') return false;
+    this.phase = 'playing'; this.passes = 0; this.dead.clear(); this.result = null; return true;
+  }
+  resign(color = this.turn) {
+    if (this.phase !== 'playing') return false;
+    this.resigned = color; this.phase = 'finished'; this.lastCaptured = [];
+    this.result = { winner: -color, margin: null }; return true;
+  }
+  snapshot() {
+    return { board: [...this.board], turn: this.turn, history: [...this.history], moveNumber: this.moveNumber, passes: this.passes };
+  }
+}
+
+
+function ownEye(board, index, side) {
+  const around = neighbors(index); if (!around.every(p => board[p] === side)) return false;
+  const row = Math.floor(index / 9), col = index % 9, diagonals = [];
+  for (const dy of [-1, 1]) for (const dx of [-1, 1]) {
+    const y = row + dy, x = col + dx; if (x >= 0 && x < 9 && y >= 0 && y < 9) diagonals.push(y * 9 + x);
+  }
+  const enemies = diagonals.filter(p => board[p] === -side).length;
+  return around.length < 4 ? enemies === 0 : enemies <= 1;
+}
+function tactical(board, index, side, moveNumber, history) {
+  const move = analyzeMove(board, index, side, history); if (!move.ok) return null;
+  let value = move.captured.length * 28;
+  if (ownEye(board, index, side) && !move.captured.length) value -= 130;
+  if (move.group.liberties.size === 1) value -= 45 + move.group.stones.size * 9;
+  else value += Math.min(5, move.group.liberties.size) * 1.8;
+  const seen = new Set();
+  for (const adjacent of neighbors(index)) {
+    if (!board[adjacent] || seen.has(adjacent)) continue;
+    const group = groupAt(board, adjacent); group.stones.forEach(p => seen.add(p));
+    if (group.color === side && group.liberties.size === 1 && move.group.liberties.size > 1) value += 22 + group.stones.size * 7;
+    if (group.color === -side && group.liberties.size === 2 && !move.captured.length) value += 8 + group.stones.size;
+  }
+  const row = Math.floor(index / 9), col = index % 9, edge = Math.min(row, col, 8 - row, 8 - col);
+  value += edge === 2 ? 3 : edge === 3 ? 2 : edge === 0 ? -3 : 0;
+  if (moveNumber < 12) {
+    let nearest = 12;
+    for (let p = 0; p < 81; p++) if (board[p]) nearest = Math.min(nearest, Math.abs(Math.floor(p / 9) - row) + Math.abs(p % 9 - col));
+    value += Math.min(nearest, 4) * 1.1;
+    if (index === 40 && moveNumber === 0) value += 1;
+  }
+  return { index, value, move };
+}
+function chooseMove(snapshot) {
+  const { board, turn: side, moveNumber, passes } = snapshot, history = new Set(snapshot.history);
+  const candidates = [];
+  for (let index = 0; index < 81; index++) if (!board[index]) {
+    const candidate = tactical(board, index, side, moveNumber, history); if (candidate) candidates.push(candidate);
+  }
+  if (!candidates.length) return -1;
+  candidates.sort((a, b) => b.value - a.value || a.index - b.index);
+  const empty = board.filter(p => p === 0).length;
+  // Accept a completed, safe position instead of filling one's own eyes.
+  if (candidates[0].value < -15) return -1;
+  if (passes > 0 && empty < 30 && candidates[0].move.captured.length === 0) {
+    const score = areaScore(board), lead = side === BLACK ? score.black - score.white : score.white - score.black;
+    if (lead > 0 && candidates[0].value < 13) return -1;
+  }
+  let chosen = candidates[0], best = -Infinity;
+  for (const candidate of candidates.slice(0, 10)) {
+    const nextHistory = new Set(history); nextHistory.add(candidate.move.key);
+    let danger = 0;
+    for (let reply = 0; reply < 81; reply++) if (!candidate.move.board[reply]) {
+      const answer = analyzeMove(candidate.move.board, reply, -side, nextHistory);
+      if (answer.ok) danger = Math.max(danger, answer.captured.length * 26);
+    }
+    const value = candidate.value - danger;
+    if (value > best) { best = value; chosen = candidate; }
+  }
+  return chosen.index;
+}
+
+self.onmessage = event => self.postMessage({ index: chooseMove(event.data) });</script>
+<script type="module">const SIZE = 9, BLACK = 1, WHITE = -1, KOMI = 7.5;
+const coordinates = index => 'ABCDEFGHJ'[index % SIZE] + (SIZE - Math.floor(index / SIZE));
+function neighbors(index) {
+  const row = Math.floor(index / SIZE), col = index % SIZE, list = [];
+  if (row > 0) list.push(index - SIZE); if (row < SIZE - 1) list.push(index + SIZE);
+  if (col > 0) list.push(index - 1); if (col < SIZE - 1) list.push(index + 1);
+  return list;
+}
+const boardKey = board => board.map(value => value + 1).join('');
+function groupAt(board, start) {
+  const color = board[start], stones = new Set(), liberties = new Set();
+  if (!color) return { color: 0, stones, liberties };
+  const stack = [start]; stones.add(start);
+  while (stack.length) {
+    for (const next of neighbors(stack.pop())) {
+      if (board[next] === 0) liberties.add(next);
+      else if (board[next] === color && !stones.has(next)) { stones.add(next); stack.push(next); }
+    }
+  }
+  return { color, stones, liberties };
+}
+function analyzeMove(board, index, color, history = null) {
+  if (!Number.isInteger(index) || index < 0 || index >= SIZE * SIZE) return { ok: false, reason: '請落在棋盤交叉點' };
+  if (board[index] !== 0) return { ok: false, reason: '此處已有棋子' };
+  const next = [...board], captured = [], seen = new Set(); next[index] = color;
+  for (const adjacent of neighbors(index)) {
+    if (next[adjacent] !== -color || seen.has(adjacent)) continue;
+    const enemy = groupAt(next, adjacent); enemy.stones.forEach(p => seen.add(p));
+    if (enemy.liberties.size === 0) enemy.stones.forEach(p => { captured.push(p); next[p] = 0; });
+  }
+  const own = groupAt(next, index);
+  if (own.liberties.size === 0) return { ok: false, reason: '禁入點：落子後沒有氣' };
+  const key = boardKey(next);
+  if (history?.has(key)) return { ok: false, reason: '劫爭：不能重現先前盤面' };
+  return { ok: true, board: next, captured, group: own, key };
+}
+function areaScore(board, dead = new Set(), komi = KOMI) {
+  const clean = [...board]; dead.forEach(index => clean[index] = 0);
+  const ownership = Array(81).fill(0), seen = new Set();
+  let blackStones = 0, whiteStones = 0, blackTerritory = 0, whiteTerritory = 0, neutral = 0;
+  for (let index = 0; index < 81; index++) {
+    if (clean[index] === BLACK) { blackStones++; ownership[index] = BLACK; continue; }
+    if (clean[index] === WHITE) { whiteStones++; ownership[index] = WHITE; continue; }
+    if (seen.has(index)) continue;
+    const region = [index], stack = [index], borders = new Set(); seen.add(index);
+    while (stack.length) for (const p of neighbors(stack.pop())) {
+      if (clean[p]) borders.add(clean[p]);
+      else if (!seen.has(p)) { seen.add(p); region.push(p); stack.push(p); }
+    }
+    const owner = borders.size === 1 ? [...borders][0] : 0;
+    region.forEach(p => ownership[p] = owner);
+    if (owner === BLACK) blackTerritory += region.length;
+    else if (owner === WHITE) whiteTerritory += region.length;
+    else neutral += region.length;
+  }
+  const black = blackStones + blackTerritory, white = whiteStones + whiteTerritory + komi;
+  return { black, white, blackStones, whiteStones, blackTerritory, whiteTerritory, neutral, komi,
+    ownership, board: clean, winner: black === white ? 0 : black > white ? BLACK : WHITE, margin: Math.abs(black - white) };
+}
+class GoGame {
+  constructor() {
+    this.board = Array(81).fill(0); this.turn = BLACK; this.phase = 'idle';
+    this.history = new Set([boardKey(this.board)]); this.captures = { black: 0, white: 0 };
+    this.passes = 0; this.moveNumber = 0; this.lastMove = -1; this.lastCaptured = [];
+    this.dead = new Set(); this.result = null; this.resigned = 0;
+  }
+  start() { if (this.phase === 'idle') this.phase = 'playing'; }
+  play(index) {
+    if (this.phase !== 'playing') return { ok: false, reason: '目前不能落子' };
+    const move = analyzeMove(this.board, index, this.turn, this.history); if (!move.ok) return move;
+    this.board = move.board; this.history.add(move.key);
+    this.captures[this.turn === BLACK ? 'black' : 'white'] += move.captured.length;
+    this.lastCaptured = move.captured; this.lastMove = index; this.moveNumber++; this.passes = 0; this.turn = -this.turn;
+    return move;
+  }
+  pass() {
+    if (this.phase !== 'playing') return false;
+    this.passes++; this.moveNumber++; this.lastMove = -1; this.lastCaptured = []; this.turn = -this.turn;
+    if (this.passes === 2) this.phase = 'scoring';
+    return true;
+  }
+  markDead(index) {
+    if (this.phase !== 'scoring' || !this.board[index]) return false;
+    const group = groupAt(this.board, index), remove = this.dead.has(index);
+    group.stones.forEach(p => remove ? this.dead.delete(p) : this.dead.add(p)); return true;
+  }
+  previewScore() { return areaScore(this.board, this.dead); }
+  confirmScore() {
+    if (this.phase !== 'scoring') return false;
+    this.result = this.previewScore(); this.phase = 'finished'; return true;
+  }
+  resume() {
+    if (this.phase !== 'scoring') return false;
+    this.phase = 'playing'; this.passes = 0; this.dead.clear(); this.result = null; return true;
+  }
+  resign(color = this.turn) {
+    if (this.phase !== 'playing') return false;
+    this.resigned = color; this.phase = 'finished'; this.lastCaptured = [];
+    this.result = { winner: -color, margin: null }; return true;
+  }
+  snapshot() {
+    return { board: [...this.board], turn: this.turn, history: [...this.history], moveNumber: this.moveNumber, passes: this.passes };
+  }
+}
+
+
+function ownEye(board, index, side) {
+  const around = neighbors(index); if (!around.every(p => board[p] === side)) return false;
+  const row = Math.floor(index / 9), col = index % 9, diagonals = [];
+  for (const dy of [-1, 1]) for (const dx of [-1, 1]) {
+    const y = row + dy, x = col + dx; if (x >= 0 && x < 9 && y >= 0 && y < 9) diagonals.push(y * 9 + x);
+  }
+  const enemies = diagonals.filter(p => board[p] === -side).length;
+  return around.length < 4 ? enemies === 0 : enemies <= 1;
+}
+function tactical(board, index, side, moveNumber, history) {
+  const move = analyzeMove(board, index, side, history); if (!move.ok) return null;
+  let value = move.captured.length * 28;
+  if (ownEye(board, index, side) && !move.captured.length) value -= 130;
+  if (move.group.liberties.size === 1) value -= 45 + move.group.stones.size * 9;
+  else value += Math.min(5, move.group.liberties.size) * 1.8;
+  const seen = new Set();
+  for (const adjacent of neighbors(index)) {
+    if (!board[adjacent] || seen.has(adjacent)) continue;
+    const group = groupAt(board, adjacent); group.stones.forEach(p => seen.add(p));
+    if (group.color === side && group.liberties.size === 1 && move.group.liberties.size > 1) value += 22 + group.stones.size * 7;
+    if (group.color === -side && group.liberties.size === 2 && !move.captured.length) value += 8 + group.stones.size;
+  }
+  const row = Math.floor(index / 9), col = index % 9, edge = Math.min(row, col, 8 - row, 8 - col);
+  value += edge === 2 ? 3 : edge === 3 ? 2 : edge === 0 ? -3 : 0;
+  if (moveNumber < 12) {
+    let nearest = 12;
+    for (let p = 0; p < 81; p++) if (board[p]) nearest = Math.min(nearest, Math.abs(Math.floor(p / 9) - row) + Math.abs(p % 9 - col));
+    value += Math.min(nearest, 4) * 1.1;
+    if (index === 40 && moveNumber === 0) value += 1;
+  }
+  return { index, value, move };
+}
+function chooseMove(snapshot) {
+  const { board, turn: side, moveNumber, passes } = snapshot, history = new Set(snapshot.history);
+  const candidates = [];
+  for (let index = 0; index < 81; index++) if (!board[index]) {
+    const candidate = tactical(board, index, side, moveNumber, history); if (candidate) candidates.push(candidate);
+  }
+  if (!candidates.length) return -1;
+  candidates.sort((a, b) => b.value - a.value || a.index - b.index);
+  const empty = board.filter(p => p === 0).length;
+  // Accept a completed, safe position instead of filling one's own eyes.
+  if (candidates[0].value < -15) return -1;
+  if (passes > 0 && empty < 30 && candidates[0].move.captured.length === 0) {
+    const score = areaScore(board), lead = side === BLACK ? score.black - score.white : score.white - score.black;
+    if (lead > 0 && candidates[0].value < 13) return -1;
+  }
+  let chosen = candidates[0], best = -Infinity;
+  for (const candidate of candidates.slice(0, 10)) {
+    const nextHistory = new Set(history); nextHistory.add(candidate.move.key);
+    let danger = 0;
+    for (let reply = 0; reply < 81; reply++) if (!candidate.move.board[reply]) {
+      const answer = analyzeMove(candidate.move.board, reply, -side, nextHistory);
+      if (answer.ok) danger = Math.max(danger, answer.captured.length * 26);
+    }
+    const value = candidate.value - danger;
+    if (value > best) { best = value; chosen = candidate; }
+  }
+  return chosen.index;
+}
+
+class GoAudio {
+  constructor() { this.musicOn = true; this.effectsOn = true; this.context = null; this.timer = null; this.running = false; this.note = 0; }
+  async unlock() {
+    try {
+      if (!this.context) {
+        const Context = window.AudioContext || window.webkitAudioContext; if (!Context) return;
+        this.context = new Context(); this.musicGain = this.context.createGain(); this.musicGain.gain.value = .12; this.musicGain.connect(this.context.destination);
+        this.effectsGain = this.context.createGain(); this.effectsGain.gain.value = .35; this.effectsGain.connect(this.context.destination);
+      }
+      if (this.context.state === 'suspended') await this.context.resume();
+    } catch { /* Browsers without audio may still play the full game. */ }
+  }
+  async start() { await this.unlock(); this.running = true; if (this.context) { this.nextNote = this.context.currentTime + .08; this.pump(); } }
+  tone(frequency, start, duration, volume, output, type = 'sine') {
+    const oscillator = this.context.createOscillator(), gain = this.context.createGain();
+    oscillator.type = type; oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0, start); gain.gain.linearRampToValueAtTime(volume, start + .008); gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+    oscillator.connect(gain); gain.connect(output); oscillator.start(start); oscillator.stop(start + duration + .02);
+    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+  }
+  pump() {
+    clearTimeout(this.timer); if (!this.context || !this.running) return;
+    if (this.musicOn && this.context.state === 'running') {
+      const notes = [62, 69, 72, 74, 77, 74, 72, 69, 60, 67, 72, 74, 79, 74, 72, 67, 62, 69, 74, 77, 81, 77, 74, 69, 60, 67, 72, 76, 74, 72, 67, 60];
+      this.nextNote = Math.max(this.nextNote, this.context.currentTime);
+      while (this.nextNote < this.context.currentTime + .2) {
+        const frequency = 440 * 2 ** ((notes[this.note++ % notes.length] - 69) / 12);
+        this.tone(frequency, this.nextNote, .9, .22, this.musicGain);
+        this.tone(frequency * 2, this.nextNote, .45, .04, this.musicGain); this.nextNote += .64;
+      }
+    }
+    this.timer = setTimeout(() => this.pump(), 100);
+  }
+  setMusic(on) {
+    this.musicOn = on;
+    if (this.context) { this.musicGain.gain.setTargetAtTime(on ? .12 : 0, this.context.currentTime, .05); this.nextNote = this.context.currentTime + .05; }
+    this.pump();
+  }
+  play(kind, count = 1) {
+    if (!this.context || !this.effectsOn || this.context.state !== 'running') return;
+    const time = this.context.currentTime;
+    if (kind === 'stone') {
+      const osc = this.context.createOscillator(), gain = this.context.createGain();
+      osc.frequency.setValueAtTime(980, time); osc.frequency.exponentialRampToValueAtTime(430, time + .07);
+      gain.gain.setValueAtTime(.6, time); gain.gain.exponentialRampToValueAtTime(.0001, time + .12);
+      osc.connect(gain); gain.connect(this.effectsGain); osc.start(time); osc.stop(time + .14);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+    } else if (kind === 'capture') {
+      for (let i = 0; i < Math.min(count + 1, 5); i++) this.tone(1100 + i * 150, time + i * .04, .22, .24, this.effectsGain);
+    } else if (kind === 'finish') {
+      [523, 659, 784, 1046].forEach((f, i) => this.tone(f, time + i * .13, .45, .24, this.effectsGain));
+    } else this.tone(kind === 'illegal' ? 180 : 410, time, .13, .18, this.effectsGain);
+  }
+  destroy() { this.running = false; clearTimeout(this.timer); if (this.context) this.context.close().catch(() => {}); }
+}
+
+
+const $ = selector => document.querySelector(selector);
+const boardElement = $('#goban'), pointLayer = $('#points'), primaryButton = $('#primary'), resumeButton = $('#resume'), resignButton = $('#resign'), modeSelect = $('#mode');
+let game = new GoGame(), audio = new GoAudio(), busy = false, worker = null, aiTimer = null, version = 0;
+let previousBoard = Array(81).fill(0);
+const workerSource = $('#go-worker').textContent;
+const workerURL = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+const points = [];
+
+function createBoard() {
+  let art = '<defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#e7c78d"/><stop offset="1" stop-color="#cfa767"/></linearGradient></defs><rect width="600" height="600" fill="url(#wood)"/>';
+  for (let x = 4; x < 600; x += 8) art += `<path d="M${x} 0 Q${x-9} 280 ${x+4} 600" fill="none" stroke="#84622d" stroke-opacity=".045"/>`;
+  for (let i = 0; i < 9; i++) {
+    const p = 60 + i * 60;
+    art += `<path d="M60 ${p}H540 M${p} 60V540" stroke="#5a482c" stroke-width="${i === 0 || i === 8 ? 1.8 : 1.2}" fill="none"/>`;
+    art += `<g fill="#705732" font-size="13" font-family="system-ui" text-anchor="middle"><text x="${p}" y="30">${'ABCDEFGHJ'[i]}</text><text x="${p}" y="580">${'ABCDEFGHJ'[i]}</text><text x="28" y="${p+5}">${9-i}</text><text x="574" y="${p+5}">${9-i}</text></g>`;
+  }
+  for (const [row,col] of [[2,2],[2,6],[4,4],[6,2],[6,6]]) art += `<circle cx="${60+col*60}" cy="${60+row*60}" r="4" fill="#5a482c"/>`;
+  $('#board-art').innerHTML = art;
+  for (let i = 0; i < 81; i++) {
+    const point = document.createElement('button'); point.type = 'button'; point.className = 'point empty'; point.dataset.index = i;
+    point.style.left = `${10 + i % 9 * 10}%`; point.style.top = `${10 + Math.floor(i / 9) * 10}%`;
+    point.setAttribute('aria-label', coordinates(i) + '，空點'); point.disabled = true;
+    pointLayer.append(point); points.push(point);
+  }
+}
+function cancelAI() { version++; clearTimeout(aiTimer); if (worker) worker.terminate(); worker = null; busy = false; }
+function newGame() {
+  cancelAI(); game = new GoGame(); previousBoard = Array(81).fill(0); points.forEach(point => point.replaceChildren()); render();
+}
+function playerTurn() { return modeSelect.value === 'local' || game.turn === BLACK; }
+function render(message = '') {
+  const scoring = game.phase === 'scoring' || (game.phase === 'finished' && !game.resigned);
+  const score = scoring ? game.previewScore() : null;
+  boardElement.dataset.turn = game.turn === BLACK ? 'black' : 'white';
+  points.forEach((point, index) => {
+    const color = game.board[index], dead = game.dead.has(index);
+    point.classList.toggle('empty', !color);
+    point.disabled = busy || (game.phase === 'scoring' ? !color : game.phase !== 'playing' || !playerTurn() || Boolean(color));
+    point.setAttribute('aria-label', coordinates(index) + '，' + (color === BLACK ? '黑棋' : color === WHITE ? '白棋' : '空點') + (dead ? '，已標記死子' : ''));
+    const was = previousBoard[index], existing = point.querySelector('.stone');
+    if (color) {
+      if (!existing || existing.dataset.side !== String(color)) {
+        point.replaceChildren(); const stone = document.createElement('span'); stone.className = 'stone ' + (color === BLACK ? 'black' : 'white') + (was !== color ? ' arriving' : '');
+        stone.dataset.side = color; point.append(stone);
+      }
+      const stone = point.querySelector('.stone'); stone.classList.toggle('last', index === game.lastMove && !scoring); stone.classList.toggle('dead', dead);
+    } else if (existing?.classList.contains('leaving') && !scoring) {
+      // Retain the outgoing stone while the next turn/status is rendered.
+    } else if (was && existing && game.lastCaptured.includes(index) && !scoring) {
+      existing.className = 'stone ' + (was === BLACK ? 'black' : 'white') + ' leaving'; setTimeout(() => existing.remove(), 400);
+    } else point.replaceChildren();
+    if (!color && score?.ownership[index]) { const territory = document.createElement('span'); territory.className = 'territory' + (score.ownership[index] === WHITE ? ' white' : ''); point.append(territory); }
+  });
+  previousBoard = [...game.board];
+  $('#black-value').textContent = score ? score.black : game.board.filter(p => p === BLACK).length;
+  $('#white-value').textContent = score ? score.white : game.board.filter(p => p === WHITE).length;
+  $('#black-unit').textContent = score ? '活子＋圍地' : '盤上棋子'; $('#white-unit').textContent = score ? '活子＋圍地＋貼目' : '盤上棋子';
+  $('#black-captures').textContent = '提子 ' + game.captures.black; $('#white-captures').textContent = '提子 ' + game.captures.white;
+  const side = game.turn === BLACK ? '黑棋' : '白棋';
+  let status = '準備開局', detail = '落在交叉點，圍住對方棋子即可提子。';
+  if (game.phase === 'playing') {
+    status = busy ? '電腦思考中…' : modeSelect.value === 'ai' ? '輪到你・黑棋' : side + '落子';
+    detail = game.passes ? '上一手停一手。再次停一手將進入計分。' : '可落子，或選擇停一手。';
+    if (game.lastCaptured.length) detail = `剛才提取 ${game.lastCaptured.length} 顆棋子。`;
+  } else if (game.phase === 'scoring') { status = '終局・確認死子'; detail = '點選棋串標記死子，再確認計分。有爭議可恢復對局。'; }
+  else if (game.phase === 'finished') {
+    status = game.result.winner === BLACK ? '黑棋獲勝' : game.result.winner === WHITE ? '白棋獲勝' : '平手';
+    detail = game.resigned ? (game.resigned === BLACK ? '黑棋' : '白棋') + '認輸。' : `黑 ${game.result.black} · 白 ${game.result.white}（含貼目）\n勝差 ${game.result.margin} 目。`;
+  }
+  $('#status').textContent = status; $('#message').textContent = message || detail; $('.status-box').classList.toggle('error', Boolean(message));
+  $('#turn-indicator').classList.toggle('white', game.turn === WHITE);
+  $('#board-caption').textContent = game.phase === 'scoring' ? '點選棋串，切換死活標記' : game.phase === 'finished' ? '對局結束' : side + (game.phase === 'idle' ? '先手' : '行棋');
+  $('#move-number').textContent = '第 ' + game.moveNumber + ' 手';
+  primaryButton.innerHTML = game.phase === 'idle' ? '開始對局<span aria-hidden="true">→</span>' : game.phase === 'scoring' ? '確認計分<span aria-hidden="true">→</span>' : game.phase === 'finished' ? '再下一局<span aria-hidden="true">↻</span>' : '停一手<span aria-hidden="true">→</span>';
+  primaryButton.disabled = busy || (game.phase === 'playing' && !playerTurn());
+  resumeButton.hidden = game.phase !== 'scoring';
+  resignButton.disabled = game.phase !== 'playing';
+}
+function finishMove(move) {
+  if (!move.ok) { audio.play('illegal'); render(move.reason); return; }
+  const current = version;
+  audio.play('stone'); if (move.captured.length) setTimeout(() => { if (current === version) audio.play('capture', move.captured.length); }, 70);
+  render(); requestAI();
+}
+function requestAI() {
+  if (game.phase !== 'playing' || modeSelect.value !== 'ai' || game.turn !== WHITE) return;
+  busy = true; render(); const current = version, snapshot = game.snapshot();
+  function accept(index) {
+    if (current !== version) return;
+    if (worker) worker.terminate(); worker = null; busy = false;
+    if (index < 0) { game.pass(); audio.play('pass'); render(); }
+    else finishMove(game.play(index));
+  }
+  aiTimer = setTimeout(() => {
+    if (current !== version) return;
+    try {
+      worker = new Worker(workerURL);
+      worker.onmessage = event => accept(event.data.index);
+      worker.onerror = () => { if (current !== version) return; if (worker) worker.terminate(); worker = null; accept(chooseMove(snapshot)); };
+      worker.postMessage(snapshot);
+    } catch { accept(chooseMove(snapshot)); }
+  }, 300);
+}
+createBoard(); render();
+pointLayer.addEventListener('click', event => {
+  const point = event.target.closest('button[data-index]'); if (!point || point.disabled || busy) return;
+  const index = Number(point.dataset.index);
+  if (game.phase === 'scoring') { game.markDead(index); audio.play('pass'); render(); }
+  else if (game.phase === 'playing' && playerTurn()) finishMove(game.play(index));
+});
+pointLayer.addEventListener('keydown', event => {
+  const point = event.target.closest('button[data-index]'); if (!point) return;
+  const delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 9, ArrowUp: -9 }[event.key]; if (!delta) return;
+  event.preventDefault(); const current = Number(point.dataset.index);
+  for (let n = 1; n < 82; n++) { const next = (current + delta * n % 81 + 81) % 81; if (!points[next].disabled) { points[next].focus(); break; } }
+});
+primaryButton.addEventListener('click', () => {
+  if (game.phase === 'idle') { game.start(); audio.start(); render(); }
+  else if (game.phase === 'finished') { newGame(); game.start(); audio.start(); render(); }
+  else if (game.phase === 'scoring') { game.confirmScore(); audio.play('finish'); render(); }
+  else if (!busy && playerTurn()) { game.pass(); audio.play('pass'); render(); requestAI(); }
+});
+resumeButton.addEventListener('click', () => { if (game.resume()) { render(); requestAI(); } });
+resignButton.addEventListener('click', () => {
+  if (game.phase !== 'playing') return;
+  const color = modeSelect.value === 'ai' ? BLACK : game.turn;
+  cancelAI(); game.resign(color); audio.play('finish'); render();
+});
+$('#new-game').addEventListener('click', newGame); modeSelect.addEventListener('change', newGame);
+$('#music').addEventListener('click', async () => { await audio.unlock(); audio.setMusic(!audio.musicOn); if (audio.musicOn && !audio.running) audio.start(); $('#music').setAttribute('aria-pressed', audio.musicOn); });
+$('#effects').addEventListener('click', async () => { await audio.unlock(); audio.effectsOn = !audio.effectsOn; $('#effects').setAttribute('aria-pressed', audio.effectsOn); if (audio.effectsOn) audio.play('stone'); });
+window.addEventListener('pagehide', () => { cancelAI(); audio.destroy(); });
+window.addEventListener('pageshow', event => { if (event.persisted) { audio = new GoAudio(); $('#music').setAttribute('aria-pressed', true); $('#effects').setAttribute('aria-pressed', true); newGame(); } });
+</script>
+</body>
+</html>
