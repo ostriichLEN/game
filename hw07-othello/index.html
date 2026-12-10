@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f2eee4">
+  <meta name="description" content="1122926 HW07 黑白棋。玩家先手，三段電腦難度、十秒倒數、翻子動畫、背景音樂與音效。">
+  <title>1122926+HW07</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233f6853'/%3E%3Ccircle cx='24' cy='24' r='15' fill='%23222a25'/%3E%3Ccircle cx='42' cy='42' r='15' fill='%23f8f6e9'/%3E%3C/svg%3E">
+  <style>:root{color-scheme:light;--paper:#f2eee4;--ink:#2e3e35;--green:#3b6350;--muted:#6b766c;--line:#d6d6c7;--red:#b34e3d;font-family:"Segoe UI","Microsoft JhengHei",system-ui,sans-serif;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--paper);color:var(--ink);padding:36px 24px}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b48c3a;outline-offset:4px}button[hidden]{display:none}.shell{width:min(1050px,100%)}.header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:25px}.eyebrow{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--muted)}h1{display:flex;align-items:baseline;gap:15px;margin:0;font-size:35px;letter-spacing:.09em;font-weight:650;line-height:1.2}h1 span{font-size:13px;letter-spacing:.05em;color:var(--muted);font-weight:400}.header-actions{display:flex;gap:9px;align-items:center}.icon-button{background:none;border:0;border-radius:7px;width:37px;height:37px;padding:9px;color:var(--green);position:relative}.icon-button:hover{background:#e2e7d9}.icon-button[aria-pressed=false]{color:#8b8b7e}.icon-button[aria-pressed=false]:after{content:"";position:absolute;width:23px;height:1.5px;left:7px;top:18px;background:currentColor;transform:rotate(-45deg);box-shadow:0 -1px var(--paper)}.icon-button svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.new-button{background:none;border:1px solid #b9c4b1;border-radius:7px;padding:10px 13px;color:var(--green);font-size:12px;margin-left:6px}.new-button:hover{background:#e3e8da}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:50px;align-items:start;padding:32px 0 25px}.board-column{min-width:0}.board{aspect-ratio:1;position:relative;overflow:hidden;border-radius:12px;background:#967348;box-shadow:0 18px 35px #38382025,0 2px 4px #292b2025}.board>svg{position:absolute;inset:0;width:100%;height:100%}.cell{position:absolute;display:grid;place-items:center;width:10.666667%;height:10.666667%;background:none;border:0;padding:0;opacity:1!important;perspective:500px}.cell:focus-visible{outline:2px solid #ecce87;outline-offset:-5px;border-radius:7px;z-index:2}.disc{position:relative;width:81%;height:81%;border-radius:50%;transform-style:preserve-3d;box-shadow:1px 3px 4px #0b201955;pointer-events:none}.face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face.black{background:radial-gradient(circle at 32% 25%,#626962 0,#303831 33%,#101c15 78%);border:1px solid #10271b}.face.white{background:radial-gradient(circle at 30% 23%,#fffef5 0,#f1f0e0 45%,#c5ccba 100%);transform:rotateY(180deg);border:1px solid #e1e4cf}.last-mark{position:absolute;left:46%;top:46%;width:8%;height:8%;border-radius:50%;background:#cfa65a;pointer-events:none;box-shadow:0 0 0 1px #86612a55}.cell.hint:after{content:"";position:absolute;inset:29%;border:2px solid #dfcf94;border-radius:50%;background:#e1d5a31a;pointer-events:none}.cell.hint:before{content:"";position:absolute;inset:46%;border-radius:50%;background:#e2d49e;pointer-events:none}.cell.hint:hover{background:#d4dfac12}.cell.hint:hover:after{inset:25%;border-width:3px}.board-caption{display:flex;align-items:center;gap:8px;padding:16px 3px 0;font-size:11px;color:var(--muted);min-height:34px}.hint-symbol{width:10px;height:10px;border:1.5px solid #b09250;border-radius:50%}.move-number{margin-left:auto;font-variant-numeric:tabular-nums}.sidebar{padding-top:3px}.difficulty-label{display:block;font-size:11px;letter-spacing:.05em;color:var(--muted);margin-bottom:8px}select{width:100%;padding:11px 12px;background:#faf7ed;border:1px solid #c7cebb;border-radius:7px;color:var(--ink);font-size:13px;cursor:pointer}.scorecards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}.scorecard{border:1px solid #d7dacb;border-radius:9px;background:#e9ecdf;padding:15px 13px}.white-card{background:#faf8ee}.score-name{display:flex;align-items:center;gap:8px;font-size:12px}.mini-disc{display:inline-block;width:15px;height:15px;border-radius:50%;box-shadow:0 1px 2px #25302355}.mini-disc.black{background:linear-gradient(130deg,#62685e,#202b21)}.mini-disc.white{background:linear-gradient(130deg,#fffff5,#d5dbc9);border:1px solid #dadccc}.scorecard strong{display:block;font-size:37px;font-weight:500;line-height:1.2;margin-top:15px;font-variant-numeric:tabular-nums}.score-balance{height:4px;background:#fffff4;margin:13px 0 0;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #d7dacb}.score-balance>div{width:50%;height:100%;background:#3b5242;transition:width .4s ease}.status-box{margin:26px 0 24px;min-height:75px}#status{font-size:21px;color:var(--green);font-weight:650;margin:0 0 10px}#message{font-size:12px;line-height:1.8;color:var(--muted);margin:0;min-height:22px}.clock-label{font-size:11px;color:var(--muted);letter-spacing:.04em}.clock-value{display:flex;align-items:baseline;gap:8px;color:var(--green);margin-top:4px}#seconds{font-size:45px;font-weight:550;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}.unit{font-size:14px}.time-track{height:5px;border-radius:3px;background:#d7ddce;overflow:hidden;margin-top:13px}#time-bar{width:100%;height:100%;background:var(--green);transform-origin:left}.clock.inactive{opacity:.45}.clock.urgent .clock-value{color:var(--red)}.clock.urgent #time-bar{background:var(--red)}.actions{display:grid;gap:10px;margin-top:27px}.primary{width:100%;border:1px solid var(--green);background:var(--green);color:#fffcec;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:7px;min-height:48px;font-size:13px}.primary:hover{background:#2f5140}.primary span{font-size:18px;line-height:1}.end-button{border:0;background:none;color:#7d7668;font-size:11px;padding:6px}.end-button:hover:enabled{color:var(--red)}.rules{margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:11px;line-height:1.8;color:var(--muted)}summary{cursor:pointer;color:var(--ink);padding:2px 0}details p{margin:11px 0 0}footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:18px;font-size:10px;color:var(--muted);letter-spacing:.03em}
+@media(max-width:820px){body{padding:24px 18px;display:block}.shell{max-width:610px;margin:auto}.header{padding-bottom:20px}h1{font-size:29px;gap:8px}h1 span{font-size:11px}.header-actions{gap:2px}.icon-button{width:32px;height:32px;padding:7px}.new-button{font-size:11px;padding:9px 8px;margin-left:3px}.layout{grid-template-columns:1fr;gap:25px;padding:25px 0}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px}.difficulty-label{grid-column:1/-1;margin:0}select{grid-column:1/-1}.scorecards{grid-column:1/-1;margin-top:0}.scorecard{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.scorecard strong{margin:0;font-size:31px}.score-balance{grid-column:1/-1;margin:0}.status-box{grid-column:1;margin:4px 0 0;min-height:85px}#status{font-size:19px}.clock{grid-column:2;grid-row:5/7}.clock-value{margin-top:4px}#seconds{font-size:40px}.actions{grid-column:1;grid-row:6;margin:0;gap:5px}.primary{min-height:44px;padding:11px 12px}.end-button{padding:4px}.rules{grid-column:1/-1;margin-top:0}.board-caption{padding-top:13px}footer{display:block;font-size:9px;line-height:1.8}footer span{display:block}}
+@media(max-width:370px){h1{font-size:26px}h1 span{display:none}.new-button{padding:8px 6px}.sidebar{column-gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.score-balance>div{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header"><div><p class="eyebrow">1122926 · HW07</p><h1>黑白棋<span>Othello</span></h1></div><div class="header-actions">
+    <button type="button" class="icon-button" id="music" aria-label="背景音樂" aria-pressed="true" title="背景音樂"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></button>
+    <button type="button" class="icon-button" id="effects" aria-label="遊戲音效" aria-pressed="true" title="遊戲音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 4-5 4H3v8h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button>
+    <button type="button" class="new-button" id="restart">重新開始</button>
+  </div></header>
+  <section class="layout" aria-label="黑白棋遊戲">
+    <div class="board-column"><div class="board" id="board" role="group" aria-label="八乘八黑白棋棋盤"><svg id="board-art" viewBox="0 0 600 600" aria-hidden="true"></svg><div id="cells"></div></div>
+      <div class="board-caption"><span class="hint-symbol"></span><span>金色圓圈為可下位置</span><span class="move-number" id="move-number">第 0 手</span></div>
+    </div>
+    <aside class="sidebar">
+      <label class="difficulty-label" for="difficulty">電腦難度</label><select id="difficulty"><option value="0">初級</option><option value="1" selected>中級</option><option value="2">高級</option></select>
+      <div class="scorecards"><div class="scorecard black-card"><div class="score-name"><span class="mini-disc black"></span>玩家・黑</div><strong id="black-score">2</strong></div><div class="scorecard white-card"><div class="score-name"><span class="mini-disc white"></span>電腦・白</div><strong id="white-score">2</strong></div></div>
+      <div class="score-balance" aria-hidden="true"><div id="black-share"></div></div>
+      <div class="status-box"><p id="status" role="status" aria-live="polite">準備開局</p><p id="message">玩家先手，黑白輪流落子。</p></div>
+      <div class="clock" aria-label="玩家剩餘時間"><span class="clock-label">你的剩餘時間</span><div class="clock-value"><span id="seconds">10.0</span><span class="unit">秒</span></div><div class="time-track" role="progressbar" aria-label="十秒倒數" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><div id="time-bar"></div></div></div>
+      <div class="actions"><button type="button" class="primary" id="start">開始對局<span aria-hidden="true">→</span></button><button type="button" class="end-button" id="end" disabled>結束遊戲</button></div>
+      <details class="rules"><summary>對局規則</summary><div><p>玩家執黑先手，點選金色圓圈落子。橫、直、斜線夾住的白子都會翻黑，電腦亦然。</p><p>每回合有 10 秒，最後 3 秒轉紅並播放催促聲。超時跳過你的回合；電腦思考與翻子動畫不計時。</p><p>無合法落點時自動跳過。雙方皆無法落子時終局，棋子較多者獲勝。</p><p>更換難度或重新開始會中斷原局。結束遊戲會停止計時、電腦與音樂，可再重新開始。</p></div></details>
+    </aside>
+  </section>
+  <footer><span>8 × 8 · 黑先白後 · 三段難度</span><span>落子、翻子、勝負與最後 3 秒皆有音效</span></footer>
+</main>
+<script id="othello-worker" type="text/plain">const BLACK = 1, WHITE = -1, BOARD_SIZE = 8;
+const cellName = index => 'ABCDEFGH'[index % 8] + (Math.floor(index / 8) + 1);
+const DIRECTIONS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+function openingBoard() {
+  const board = Array(64).fill(0); board[27] = WHITE; board[28] = BLACK; board[35] = BLACK; board[36] = WHITE; return board;
+}
+function flipsFor(board, cell, side) {
+  if ((side !== BLACK && side !== WHITE) || !Number.isInteger(cell) || cell < 0 || cell >= 64 || board[cell] !== 0) return [];
+  const row = Math.floor(cell / 8), col = cell % 8, flips = [];
+  for (const [dy, dx] of DIRECTIONS) {
+    let y = row + dy, x = col + dx; const ray = [];
+    while (y >= 0 && y < 8 && x >= 0 && x < 8 && board[y * 8 + x] === -side) { ray.push(y * 8 + x); y += dy; x += dx; }
+    if (ray.length && y >= 0 && y < 8 && x >= 0 && x < 8 && board[y * 8 + x] === side) flips.push(...ray);
+  }
+  return flips;
+}
+function legalMoves(board, side) {
+  const result = []; for (let cell = 0; cell < 64; cell++) if (flipsFor(board, cell, side).length) result.push(cell); return result;
+}
+function place(board, cell, side) {
+  const flips = flipsFor(board, cell, side); if (!flips.length) return null;
+  const next = [...board]; next[cell] = side; flips.forEach(p => next[p] = side); return { board: next, flips, cell, side };
+}
+function counts(board) {
+  let black = 0, white = 0; for (const side of board) { if (side === BLACK) black++; else if (side === WHITE) white++; }
+  return { black, white, empty: 64 - black - white };
+}
+function finalResult(board) {
+  if (legalMoves(board, BLACK).length || legalMoves(board, WHITE).length) return null;
+  const score = counts(board); return { ...score, winner: score.black === score.white ? 0 : score.black > score.white ? BLACK : WHITE };
+}
+
+const WEIGHTS = [120,-30,20,5,5,20,-30,120,-30,-50,-5,-5,-5,-5,-50,-30,20,-5,15,3,3,15,-5,20,5,-5,3,3,3,3,-5,5,5,-5,3,3,3,3,-5,5,20,-5,15,3,3,15,-5,20,-30,-50,-5,-5,-5,-5,-50,-30,120,-30,20,5,5,20,-30,120];
+function ordered(moves) { return moves.sort((a,b) => WEIGHTS[b] - WEIGHTS[a] || a - b); }
+function evaluate(board, side, ownMobility) {
+  let value = 0, frontier = 0, difference = 0;
+  for (let cell = 0; cell < 64; cell++) {
+    if (!board[cell]) continue;
+    const owner = board[cell] === side ? 1 : -1; difference += owner; value += owner * WEIGHTS[cell] * 3;
+    const row = Math.floor(cell / 8), col = cell % 8; let exposed = false;
+    for (let dy = -1; dy <= 1 && !exposed; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const y = row + dy, x = col + dx;
+      if (y >= 0 && y < 8 && x >= 0 && x < 8 && board[y * 8 + x] === 0) { exposed = true; break; }
+    }
+    if (exposed) frontier += owner;
+  }
+  for (const corner of [0,7,56,63]) {
+    if (!board[corner]) continue;
+    const vertical = corner < 8 ? 8 : -8, horizontal = corner % 8 === 0 ? 1 : -1;
+    for (const cell of [corner + vertical, corner + horizontal, corner + vertical + horizontal])
+      if (board[cell] === board[corner]) value += (board[cell] === side ? 1 : -1) * 100;
+  }
+  return value + 18 * (ownMobility - legalMoves(board, -side).length) - 10 * frontier + difference * (counts(board).empty < 16 ? 12 : 1);
+}
+function chooseMove(board, side = WHITE, level = 1, options = {}) {
+  const moves = ordered(legalMoves(board, side)); if (!moves.length) return -1;
+  if (level === 0) {
+    let best = moves[0], gain = -1;
+    for (const cell of moves) { const n = place(board, cell, side).flips.length; if (n > gain) { gain = n; best = cell; } }
+    return best;
+  }
+  const now = options.now || (() => performance.now()), start = now();
+  const budget = options.budget ?? (level === 1 ? 400 : 1500);
+  const deadline = Symbol('search deadline'); let nodes = 0;
+  function checkTime() { if (now() - start >= budget) throw deadline; }
+  function search(position, current, depth, alpha, beta) {
+    if ((nodes++ & 31) === 0) checkTime();
+    const choices = legalMoves(position, current);
+    if (!choices.length) {
+      if (!legalMoves(position, -current).length) {
+        const score = counts(position), difference = current === BLACK ? score.black - score.white : score.white - score.black;
+        return difference === 0 ? 0 : Math.sign(difference) * 100000 + difference;
+      }
+      return -search(position, -current, depth, -beta, -alpha);
+    }
+    if (depth === 0) return evaluate(position, current, choices.length);
+    let best = -1000000;
+    for (const cell of ordered(choices)) {
+      const value = -search(place(position, cell, current).board, -current, depth - 1, -beta, -alpha);
+      best = Math.max(best, value); alpha = Math.max(alpha, value); if (alpha >= beta) break;
+    }
+    return best;
+  }
+  let completed = moves[0];
+  const maximum = level === 1 ? 3 : counts(board).empty <= 12 ? counts(board).empty : 7;
+  for (let depth = 1; depth <= maximum; depth++) {
+    let best = -1000000, candidate = completed, alpha = -1000000;
+    const orderedRoot = [completed, ...moves.filter(p => p !== completed)];
+    try {
+      for (const cell of orderedRoot) {
+        checkTime(); const value = -search(place(board, cell, side).board, -side, depth - 1, -1000000, -alpha);
+        if (value > best) { best = value; candidate = cell; } alpha = Math.max(alpha, value);
+      }
+      completed = candidate;
+    } catch (error) { if (error !== deadline) throw error; break; }
+  }
+  return completed;
+}
+
+self.onmessage = event => self.postMessage({ cell: chooseMove(event.data.board, WHITE, event.data.level) });</script>
+<script type="module">const BLACK = 1, WHITE = -1, BOARD_SIZE = 8;
+const cellName = index => 'ABCDEFGH'[index % 8] + (Math.floor(index / 8) + 1);
+const DIRECTIONS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+function openingBoard() {
+  const board = Array(64).fill(0); board[27] = WHITE; board[28] = BLACK; board[35] = BLACK; board[36] = WHITE; return board;
+}
+function flipsFor(board, cell, side) {
+  if ((side !== BLACK && side !== WHITE) || !Number.isInteger(cell) || cell < 0 || cell >= 64 || board[cell] !== 0) return [];
+  const row = Math.floor(cell / 8), col = cell % 8, flips = [];
+  for (const [dy, dx] of DIRECTIONS) {
+    let y = row + dy, x = col + dx; const ray = [];
+    while (y >= 0 && y < 8 && x >= 0 && x < 8 && board[y * 8 + x] === -side) { ray.push(y * 8 + x); y += dy; x += dx; }
+    if (ray.length && y >= 0 && y < 8 && x >= 0 && x < 8 && board[y * 8 + x] === side) flips.push(...ray);
+  }
+  return flips;
+}
+function legalMoves(board, side) {
+  const result = []; for (let cell = 0; cell < 64; cell++) if (flipsFor(board, cell, side).length) result.push(cell); return result;
+}
+function place(board, cell, side) {
+  const flips = flipsFor(board, cell, side); if (!flips.length) return null;
+  const next = [...board]; next[cell] = side; flips.forEach(p => next[p] = side); return { board: next, flips, cell, side };
+}
+function counts(board) {
+  let black = 0, white = 0; for (const side of board) { if (side === BLACK) black++; else if (side === WHITE) white++; }
+  return { black, white, empty: 64 - black - white };
+}
+function finalResult(board) {
+  if (legalMoves(board, BLACK).length || legalMoves(board, WHITE).length) return null;
+  const score = counts(board); return { ...score, winner: score.black === score.white ? 0 : score.black > score.white ? BLACK : WHITE };
+}
+
+const WEIGHTS = [120,-30,20,5,5,20,-30,120,-30,-50,-5,-5,-5,-5,-50,-30,20,-5,15,3,3,15,-5,20,5,-5,3,3,3,3,-5,5,5,-5,3,3,3,3,-5,5,20,-5,15,3,3,15,-5,20,-30,-50,-5,-5,-5,-5,-50,-30,120,-30,20,5,5,20,-30,120];
+function ordered(moves) { return moves.sort((a,b) => WEIGHTS[b] - WEIGHTS[a] || a - b); }
+function evaluate(board, side, ownMobility) {
+  let value = 0, frontier = 0, difference = 0;
+  for (let cell = 0; cell < 64; cell++) {
+    if (!board[cell]) continue;
+    const owner = board[cell] === side ? 1 : -1; difference += owner; value += owner * WEIGHTS[cell] * 3;
+    const row = Math.floor(cell / 8), col = cell % 8; let exposed = false;
+    for (let dy = -1; dy <= 1 && !exposed; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const y = row + dy, x = col + dx;
+      if (y >= 0 && y < 8 && x >= 0 && x < 8 && board[y * 8 + x] === 0) { exposed = true; break; }
+    }
+    if (exposed) frontier += owner;
+  }
+  for (const corner of [0,7,56,63]) {
+    if (!board[corner]) continue;
+    const vertical = corner < 8 ? 8 : -8, horizontal = corner % 8 === 0 ? 1 : -1;
+    for (const cell of [corner + vertical, corner + horizontal, corner + vertical + horizontal])
+      if (board[cell] === board[corner]) value += (board[cell] === side ? 1 : -1) * 100;
+  }
+  return value + 18 * (ownMobility - legalMoves(board, -side).length) - 10 * frontier + difference * (counts(board).empty < 16 ? 12 : 1);
+}
+function chooseMove(board, side = WHITE, level = 1, options = {}) {
+  const moves = ordered(legalMoves(board, side)); if (!moves.length) return -1;
+  if (level === 0) {
+    let best = moves[0], gain = -1;
+    for (const cell of moves) { const n = place(board, cell, side).flips.length; if (n > gain) { gain = n; best = cell; } }
+    return best;
+  }
+  const now = options.now || (() => performance.now()), start = now();
+  const budget = options.budget ?? (level === 1 ? 400 : 1500);
+  const deadline = Symbol('search deadline'); let nodes = 0;
+  function checkTime() { if (now() - start >= budget) throw deadline; }
+  function search(position, current, depth, alpha, beta) {
+    if ((nodes++ & 31) === 0) checkTime();
+    const choices = legalMoves(position, current);
+    if (!choices.length) {
+      if (!legalMoves(position, -current).length) {
+        const score = counts(position), difference = current === BLACK ? score.black - score.white : score.white - score.black;
+        return difference === 0 ? 0 : Math.sign(difference) * 100000 + difference;
+      }
+      return -search(position, -current, depth, -beta, -alpha);
+    }
+    if (depth === 0) return evaluate(position, current, choices.length);
+    let best = -1000000;
+    for (const cell of ordered(choices)) {
+      const value = -search(place(position, cell, current).board, -current, depth - 1, -beta, -alpha);
+      best = Math.max(best, value); alpha = Math.max(alpha, value); if (alpha >= beta) break;
+    }
+    return best;
+  }
+  let completed = moves[0];
+  const maximum = level === 1 ? 3 : counts(board).empty <= 12 ? counts(board).empty : 7;
+  for (let depth = 1; depth <= maximum; depth++) {
+    let best = -1000000, candidate = completed, alpha = -1000000;
+    const orderedRoot = [completed, ...moves.filter(p => p !== completed)];
+    try {
+      for (const cell of orderedRoot) {
+        checkTime(); const value = -search(place(board, cell, side).board, -side, depth - 1, -1000000, -alpha);
+        if (value > best) { best = value; candidate = cell; } alpha = Math.max(alpha, value);
+      }
+      completed = candidate;
+    } catch (error) { if (error !== deadline) throw error; break; }
+  }
+  return completed;
+}
+
+const TURN_MILLISECONDS = 10000, FLIP_MILLISECONDS = 600;
+class OthelloController {
+  constructor({ now = () => performance.now(), schedule = (fn, ms) => setTimeout(fn, ms), cancel = id => clearTimeout(id), ai, onChange = () => {} } = {}) {
+    this.now = now; this.schedule = schedule; this.cancel = cancel; this.ai = ai; this.onChange = onChange; this.pending = null; this.abort = null; this.version = 0; this.level = 1;
+    this.state = this.fresh('idle');
+  }
+  fresh(phase) { return { board: openingBoard(), phase, side: BLACK, deadline: 0, lastMove: -1, flips: [], legal: [], result: null, notice: '', moveNumber: 0, moveSide: 0 }; }
+  emit() { this.onChange(this.state); }
+  cancelWork() { if (this.pending !== null) this.cancel(this.pending); this.pending = null; if (this.abort) this.abort.abort(); this.abort = null; }
+  start(level = this.level) {
+    this.cancelWork(); this.version++; this.level = level; this.state = this.fresh('human'); this.advance();
+  }
+  advance(notice = '') {
+    this.cancelWork(); this.state.deadline = 0; this.state.legal = []; this.state.notice = notice;
+    const result = finalResult(this.state.board);
+    if (result) { this.state.phase = 'finished'; this.state.result = result; this.emit(); return; }
+    if (!legalMoves(this.state.board, this.state.side).length) {
+      this.state.notice = this.state.side === BLACK ? '你無棋可下，電腦繼續' : '電腦無棋可下，輪到你'; this.state.side = -this.state.side;
+    }
+    if (this.state.side === BLACK) {
+      this.state.phase = 'human'; this.state.legal = legalMoves(this.state.board, BLACK); this.state.deadline = this.now() + TURN_MILLISECONDS;
+      const version = this.version;
+      const expire = () => {
+        if (version !== this.version || this.state.phase !== 'human') return;
+        if (!this.checkDeadline()) this.pending = this.schedule(expire, Math.max(1, this.state.deadline - this.now()));
+      };
+      this.pending = this.schedule(expire, TURN_MILLISECONDS);
+      this.emit(); return;
+    }
+    this.state.phase = 'computer'; const version = this.version; this.abort = new AbortController(); const signal = this.abort.signal;
+    this.emit();
+    this.pending = this.schedule(async () => {
+      try {
+        const board = [...this.state.board]; const cell = await this.ai(board, this.level, signal);
+        if (signal.aborted || version !== this.version || this.state.phase !== 'computer') return;
+        const moves = legalMoves(this.state.board, WHITE); this.apply(moves.includes(cell) ? cell : moves[0]);
+      } catch (error) {
+        if (signal.aborted || version !== this.version) return;
+        const moves = legalMoves(this.state.board, WHITE); if (moves.length) this.apply(moves[0]); else this.advance();
+      }
+    }, 180);
+  }
+  humanMove(cell) {
+    if (this.state.phase !== 'human' || this.checkDeadline()) return false;
+    if (!this.state.legal.includes(cell)) return false;
+    this.apply(cell); return true;
+  }
+  apply(cell) {
+    const move = place(this.state.board, cell, this.state.side); if (!move) return false;
+    this.cancelWork(); this.state.board = move.board; this.state.lastMove = cell; this.state.flips = move.flips;
+    this.state.moveSide = this.state.side; this.state.moveNumber++; this.state.side = -this.state.side;
+    this.state.phase = 'animating'; this.state.deadline = 0; this.state.legal = []; this.state.notice = '';
+    this.emit(); const version = this.version;
+    this.pending = this.schedule(() => { if (version === this.version) this.advance(); }, FLIP_MILLISECONDS); return true;
+  }
+  checkDeadline() {
+    if (this.state.phase !== 'human' || this.now() < this.state.deadline) return false;
+    this.state.side = WHITE; this.state.flips = []; this.state.moveSide = 0; this.advance('你已超時，換電腦落子'); return true;
+  }
+  end() {
+    this.cancelWork(); this.version++; this.state.phase = 'ended'; this.state.deadline = 0; this.state.legal = []; this.emit();
+  }
+  destroy() { this.cancelWork(); this.version++; }
+}
+
+class OthelloAudio {
+  constructor() { this.musicOn = true; this.effectsOn = true; this.context = null; this.timer = null; this.running = false; this.note = 0; this.urgentTimer = null; this.urgentDeadline = 0; this.urgentNodes = new Set(); this.nodes = new Set(); }
+  async unlock() {
+    try {
+      if (!this.context) {
+        const Context = window.AudioContext || window.webkitAudioContext; if (!Context) return;
+        this.context = new Context(); this.musicGain = this.context.createGain(); this.musicGain.gain.value = .12; this.musicGain.connect(this.context.destination);
+        this.effectsGain = this.context.createGain(); this.effectsGain.gain.value = .35; this.effectsGain.connect(this.context.destination);
+      }
+      if (this.context.state === 'suspended') await this.context.resume();
+    } catch { /* Browsers without audio may still play the full game. */ }
+  }
+  async start() {
+    await this.unlock(); this.running = true;
+    if (this.context) {
+      this.effectsGain.gain.setTargetAtTime(.35, this.context.currentTime, .02);
+      this.musicGain.gain.setTargetAtTime(this.musicOn ? .12 : 0, this.context.currentTime, .02);
+      this.nextNote = this.context.currentTime + .08; this.pump();
+    }
+  }
+  tone(frequency, start, duration, volume, output, type = 'sine') {
+    const oscillator = this.context.createOscillator(), gain = this.context.createGain();
+    oscillator.type = type; oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0, start); gain.gain.linearRampToValueAtTime(volume, start + .008); gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+    oscillator.connect(gain); gain.connect(output); oscillator.start(start); oscillator.stop(start + duration + .02);
+    this.nodes.add(oscillator);
+    oscillator.onended = () => { this.nodes.delete(oscillator); this.urgentNodes.delete(oscillator); oscillator.disconnect(); gain.disconnect(); };
+    return oscillator;
+  }
+  pump() {
+    clearTimeout(this.timer); if (!this.context || !this.running) return;
+    if (this.musicOn && this.context.state === 'running') {
+      const notes = [60, 64, 67, 72, 69, 67, 64, 62, 59, 62, 67, 71, 74, 71, 67, 62, 60, 64, 69, 72, 76, 72, 69, 64, 62, 65, 69, 74, 72, 69, 65, 62];
+      this.nextNote = Math.max(this.nextNote, this.context.currentTime);
+      while (this.nextNote < this.context.currentTime + .2) {
+        const frequency = 440 * 2 ** ((notes[this.note++ % notes.length] - 69) / 12);
+        this.tone(frequency, this.nextNote, .9, .22, this.musicGain);
+        this.tone(frequency * 2, this.nextNote, .45, .04, this.musicGain); this.nextNote += .64;
+      }
+    }
+    this.timer = setTimeout(() => this.pump(), 100);
+  }
+  setMusic(on) {
+    this.musicOn = on;
+    if (this.context) { this.musicGain.gain.setTargetAtTime(on ? .12 : 0, this.context.currentTime, .05); this.nextNote = this.context.currentTime + .05; }
+    this.pump();
+  }
+  stopUrgency() {
+    clearTimeout(this.urgentTimer); this.urgentTimer = null; this.urgentDeadline = 0;
+    for (const node of this.urgentNodes) { try { node.stop(); } catch {} } this.urgentNodes.clear();
+  }
+  setUrgency(deadline) {
+    if (deadline === this.urgentDeadline) return;
+    this.stopUrgency();
+    if (!deadline || !this.context || !this.effectsOn) return;
+    this.urgentDeadline = deadline;
+    const tick = () => {
+      if (this.urgentDeadline !== deadline || !this.effectsOn || !this.context) return;
+      const left = (deadline - performance.now()) / 1000;
+      if (left <= 0) { this.stopUrgency(); return; }
+      if (this.context.state === 'running') this.urgentNodes.add(this.tone(left <= 1 ? 2150 : 1800, this.context.currentTime, .045, .19, this.effectsGain));
+      this.urgentTimer = setTimeout(tick, left > 2 ? 500 : left > 1 ? 320 : 180);
+    };
+    this.urgentTimer = setTimeout(tick, Math.max(0, deadline - performance.now() - 3000));
+  }
+  play(kind, count = 1) {
+    if (!this.context || !this.effectsOn || this.context.state !== 'running') return;
+    const time = this.context.currentTime;
+    if (kind === 'stone') {
+      const osc = this.context.createOscillator(), gain = this.context.createGain();
+      osc.frequency.setValueAtTime(980, time); osc.frequency.exponentialRampToValueAtTime(430, time + .07);
+      gain.gain.setValueAtTime(.6, time); gain.gain.exponentialRampToValueAtTime(.0001, time + .12);
+      osc.connect(gain); gain.connect(this.effectsGain); osc.start(time); osc.stop(time + .14);
+      this.nodes.add(osc); osc.onended = () => { this.nodes.delete(osc); osc.disconnect(); gain.disconnect(); };
+    } else if (kind === 'flip') {
+      for (let i = 0; i < Math.min(count, 4); i++) this.tone(560 + i * 70, time + i * .045, .08, .11, this.effectsGain);
+    } else if (kind === 'win' || kind === 'lose') {
+      (kind === 'win' ? [523, 659, 784, 1046] : [659, 587, 494, 392]).forEach((f, i) => this.tone(f, time + i * .14, .42, .24, this.effectsGain));
+    } else this.tone(kind === 'illegal' ? 180 : 410, time, .13, .18, this.effectsGain);
+  }
+  stop() {
+    this.running = false; clearTimeout(this.timer); this.stopUrgency();
+    for (const node of this.nodes) { try { node.stop(); } catch {} } this.nodes.clear();
+    if (this.context) { this.musicGain.gain.setTargetAtTime(0, this.context.currentTime, .02); this.effectsGain.gain.setTargetAtTime(0, this.context.currentTime, .02); }
+  }
+  destroy() { this.stop(); if (this.context) this.context.close().catch(() => {}); }
+}
+
+
+
+const $ = selector => document.querySelector(selector), cells = [];
+const cellLayer = $('#cells'), levelSelect = $('#difficulty'), workerSource = $('#othello-worker').textContent;
+const workerURL = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+let audio = new OthelloAudio(), frame = null, previousBoard = openingBoard(), animatedKey = '', resultKey = '', seenVersion = -1;
+const controller = new OthelloController({ ai: computerMove, onChange: render });
+
+function computerMove(board, level, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) { reject(new DOMException('Canceled', 'AbortError')); return; }
+    let worker;
+    const cleanup = () => { signal.removeEventListener('abort', abort); if (worker) worker.terminate(); };
+    const abort = () => { cleanup(); reject(new DOMException('Canceled', 'AbortError')); };
+    const fallback = () => {
+      cleanup(); if (signal.aborted) { reject(new DOMException('Canceled', 'AbortError')); return; }
+      try { resolve(chooseMove(board, WHITE, level, { budget: 120 })); } catch (error) { reject(error); }
+    };
+    signal.addEventListener('abort', abort, { once: true });
+    try {
+      worker = new Worker(workerURL);
+      worker.onmessage = event => { cleanup(); resolve(event.data.cell); };
+      worker.onerror = fallback; worker.postMessage({ board, level });
+    } catch { fallback(); }
+  });
+}
+function createBoard() {
+  let art = '<defs><linearGradient id="timber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b49261"/><stop offset="1" stop-color="#84613d"/></linearGradient></defs><rect width="600" height="600" fill="url(#timber)"/>';
+  for (let x = 4; x < 600; x += 8) art += `<path d="M${x} 0 Q${x-9} 280 ${x+4} 600" fill="none" stroke="#e4d1a3" stroke-opacity=".065"/>`;
+  art += '<rect x="40" y="40" width="520" height="520" fill="#263e2d"/>';
+  for (let row = 0; row < 8; row++) for (let col = 0; col < 8; col++) art += `<rect x="${44+col*64}" y="${44+row*64}" width="64" height="64" fill="${(row+col)%2?'#3a624b':'#3d664e'}" stroke="#284732" stroke-width="1"/>`;
+  for (let i = 0; i < 8; i++) {
+    const p = 76 + i * 64;
+    art += `<g font-family="system-ui" font-size="13" fill="#ecdfbc" text-anchor="middle"><text x="${p}" y="27">${'ABCDEFGH'[i]}</text><text x="${p}" y="583">${'ABCDEFGH'[i]}</text><text x="23" y="${p+5}">${i+1}</text><text x="577" y="${p+5}">${i+1}</text></g>`;
+  }
+  for (const [row,col] of [[2,2],[2,6],[6,2],[6,6]]) art += `<circle cx="${44+col*64}" cy="${44+row*64}" r="3.3" fill="#213c29"/>`;
+  $('#board-art').innerHTML = art;
+  for (let index = 0; index < 64; index++) {
+    const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'cell'; cell.dataset.index = index;
+    cell.style.left = `${(44+index%8*64)/6}%`; cell.style.top = `${(44+Math.floor(index/8)*64)/6}%`;
+    cellLayer.append(cell); cells.push(cell);
+  }
+}
+function render(state) {
+  if (!cells.length) return;
+  if (frame !== null) cancelAnimationFrame(frame); frame = null;
+  const newVersion = seenVersion !== controller.version;
+  if (newVersion) { cells.forEach(cell => cell.getAnimations({ subtree: true }).forEach(animation => animation.cancel())); seenVersion = controller.version; animatedKey = ''; resultKey = ''; }
+  const moveKey = `${controller.version}:${state.moveNumber}`;
+  const animate = state.phase === 'animating' && animatedKey !== moveKey;
+  if (animate) animatedKey = moveKey;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hints = new Set(state.phase === 'human' ? state.legal : state.phase === 'idle' ? legalMoves(state.board, BLACK) : []);
+  cells.forEach((cell, index) => {
+    const side = state.board[index], old = previousBoard[index];
+    cell.disabled = state.phase !== 'human' || !hints.has(index); cell.classList.toggle('hint', hints.has(index));
+    cell.setAttribute('aria-label', cellName(index) + '，' + (side === BLACK ? '黑棋' : side === WHITE ? '白棋' : hints.has(index) ? '可落子' : '空格'));
+    let disc = cell.querySelector('.disc');
+    if (!side) { cell.replaceChildren(); return; }
+    if (!disc) {
+      disc = document.createElement('span'); disc.className = 'disc'; disc.innerHTML = '<span class="face black"></span><span class="face white"></span>'; cell.append(disc);
+    }
+    const angle = side === BLACK ? 0 : 180; disc.style.transform = `rotateY(${angle}deg)`;
+    disc.dataset.side = side;
+    if (animate && !reducedMotion && state.flips.includes(index)) {
+      const distance = Math.hypot(index%8-state.lastMove%8, Math.floor(index/8)-Math.floor(state.lastMove/8));
+      const from = old === BLACK ? 0 : 180, to = side === BLACK ? 360 : 180;
+      disc.animate([{ transform:`rotateY(${from}deg)` }, { transform:`rotateY(${to}deg)` }], { duration:330, delay:distance*24, easing:'cubic-bezier(.4,0,.2,1)', fill:'backwards' });
+    } else if (animate && !reducedMotion && index === state.lastMove) {
+      disc.animate([{ transform:`translateY(-10px) scale(.65) rotateY(${angle}deg)`, opacity:.3 }, { transform:`scale(1) rotateY(${angle}deg)`, opacity:1 }], { duration:240, easing:'cubic-bezier(.2,.8,.3,1.1)' });
+    }
+    const marker = cell.querySelector('.last-mark');
+    if (index === state.lastMove && !marker) { const dot = document.createElement('span'); dot.className = 'last-mark'; cell.append(dot); }
+    else if (index !== state.lastMove && marker) marker.remove();
+  });
+  previousBoard = [...state.board];
+  const score = counts(state.board);
+  $('#black-score').textContent = score.black; $('#white-score').textContent = score.white;
+  $('#black-share').style.width = `${score.black / Math.max(1, score.black + score.white) * 100}%`;
+  $('#move-number').textContent = `第 ${state.moveNumber} 手`;
+  const messages = {
+    idle:['準備開局','玩家先手，黑白輪流落子。'], human:['輪到你','選擇金色圓圈落子。'], computer:['電腦思考中…','正在尋找下一步。'],
+    animating:['翻子中…',`這一手翻轉 ${state.flips.length} 顆棋子。`], ended:['已結束遊戲','按重新開始即可開啟新局。'],
+    finished:[state.result?.winner === BLACK ? '你獲勝' : state.result?.winner === WHITE ? '電腦獲勝' : '平手',`黑 ${score.black}：白 ${score.white}`]
+  };
+  [$('#status').textContent, $('#message').textContent] = messages[state.phase];
+  if (state.notice) $('#message').textContent = state.notice;
+  $('#start').innerHTML = (state.phase === 'idle' ? '開始對局' : state.phase === 'finished' ? '再下一局' : '重新開始') + '<span aria-hidden="true">→</span>';
+  $('#end').disabled = state.phase === 'idle' || state.phase === 'ended';
+  if (animate) { audio.stopUrgency(); audio.play('stone'); audio.play('flip', state.flips.length); }
+  if (state.phase === 'finished' && resultKey !== moveKey) {
+    resultKey = moveKey; if (state.result.winner) audio.play(state.result.winner === BLACK ? 'win' : 'lose');
+  }
+  if (state.phase === 'ended') audio.stop();
+  $('.clock').classList.toggle('inactive', state.phase !== 'human'); $('.clock').classList.remove('urgent');
+  if (state.phase === 'human') { audio.setUrgency(state.deadline); paintClock(); }
+  else {
+    audio.stopUrgency(); $('#seconds').textContent = state.phase === 'idle' ? '10.0' : '—';
+    $('#time-bar').style.transform = `scaleX(${state.phase === 'idle' ? 1 : 0})`;
+    $('.time-track').setAttribute('aria-valuenow', state.phase === 'idle' ? 10 : 0);
+  }
+}
+function paintClock() {
+  if (controller.state.phase !== 'human') return;
+  if (controller.checkDeadline()) return;
+  const left = Math.max(0, (controller.state.deadline - performance.now()) / 1000);
+  $('#seconds').textContent = left.toFixed(1); $('#time-bar').style.transform = `scaleX(${left/10})`;
+  $('.time-track').setAttribute('aria-valuenow', left.toFixed(1)); $('.clock').classList.toggle('urgent', left <= 3);
+  frame = requestAnimationFrame(paintClock);
+}
+function restart() { audio.stopUrgency(); audio.start(); controller.start(Number(levelSelect.value)); }
+createBoard(); render(controller.state);
+cellLayer.addEventListener('click', event => { const cell = event.target.closest('button[data-index]'); if (cell) controller.humanMove(Number(cell.dataset.index)); });
+cellLayer.addEventListener('keydown', event => {
+  const cell = event.target.closest('button[data-index]'); if (!cell) return;
+  const delta = { ArrowLeft:-1, ArrowRight:1, ArrowUp:-8, ArrowDown:8 }[event.key]; if (!delta) return;
+  event.preventDefault(); const index = Number(cell.dataset.index);
+  for (let n = 1; n < 65; n++) { const next = (index+delta*n%64+64)%64; if (!cells[next].disabled) { cells[next].focus(); break; } }
+});
+$('#start').addEventListener('click', restart); $('#restart').addEventListener('click', restart);
+levelSelect.addEventListener('change', restart); $('#end').addEventListener('click', () => controller.end());
+$('#music').addEventListener('click', async () => { await audio.unlock(); audio.setMusic(!audio.musicOn); if (audio.musicOn && !audio.running && controller.state.phase !== 'ended') audio.start(); $('#music').setAttribute('aria-pressed', audio.musicOn); });
+$('#effects').addEventListener('click', async () => {
+  await audio.unlock(); audio.effectsOn = !audio.effectsOn; $('#effects').setAttribute('aria-pressed', audio.effectsOn);
+  if (!audio.effectsOn) audio.stopUrgency(); else if (controller.state.phase === 'human') audio.setUrgency(controller.state.deadline);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) controller.checkDeadline(); });
+window.addEventListener('pagehide', () => { controller.destroy(); audio.destroy(); if (frame !== null) cancelAnimationFrame(frame); });
+window.addEventListener('pageshow', event => {
+  if (event.persisted) { audio = new OthelloAudio(); controller.state = controller.fresh('idle'); $('#music').setAttribute('aria-pressed',true); $('#effects').setAttribute('aria-pressed',true); render(controller.state); }
+});
+</script>
+</body>
+</html>
